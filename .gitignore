@@ -1,0 +1,15 @@
+# KiCad 자동 기록 · 백업 · 화면 상태
+.history/
+*-backups/
+*.kicad_prl
+_autosave-*
+*.lck
+fp-info-cache
+~*.lck
+# 주문용 압축 · 출력물
+*.zip
+# 파이썬 · OS
+.venv/
+__pycache__/
+Thumbs.db
+desktop.ini
