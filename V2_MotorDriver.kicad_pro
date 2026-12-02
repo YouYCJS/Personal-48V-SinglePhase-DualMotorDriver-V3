@@ -224,7 +224,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "V3.3"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -600,15 +600,15 @@
     "netclass_patterns": [
       {
         "netclass": "Power",
-        "pattern": "/PH_*"
+        "pattern": "*/PH_*"
       },
       {
         "netclass": "Power",
-        "pattern": "/MOT_*"
+        "pattern": "*/MOT_*"
       },
       {
         "netclass": "Power",
-        "pattern": "/BAT_N"
+        "pattern": "*/BAT_N"
       },
       {
         "netclass": "Power",
@@ -616,51 +616,51 @@
       },
       {
         "netclass": "HSgate",
-        "pattern": "/BOOT_*"
+        "pattern": "*/BOOT_*"
       },
       {
         "netclass": "HSgate",
-        "pattern": "/GHD_*"
+        "pattern": "*/GHD_*"
       },
       {
         "netclass": "HSgate",
-        "pattern": "/G_ALH"
+        "pattern": "*/G_ALH"
       },
       {
         "netclass": "HSgate",
-        "pattern": "/G_ARH"
+        "pattern": "*/G_ARH"
       },
       {
         "netclass": "HSgate",
-        "pattern": "/G_BLH"
+        "pattern": "*/G_BLH"
       },
       {
         "netclass": "HSgate",
-        "pattern": "/G_BRH"
+        "pattern": "*/G_BRH"
       },
       {
         "netclass": "Gate",
-        "pattern": "/GLD_*"
+        "pattern": "*/GLD_*"
       },
       {
         "netclass": "Gate",
-        "pattern": "/G_ALL"
+        "pattern": "*/G_ALL"
       },
       {
         "netclass": "Gate",
-        "pattern": "/G_ARL"
+        "pattern": "*/G_ARL"
       },
       {
         "netclass": "Gate",
-        "pattern": "/G_BLL"
+        "pattern": "*/G_BLL"
       },
       {
         "netclass": "Gate",
-        "pattern": "/G_BRL"
+        "pattern": "*/G_BRL"
       },
       {
         "netclass": "Gate",
-        "pattern": "/G_REV"
+        "pattern": "*/G_REV"
       },
       {
         "netclass": "Supply",
@@ -676,35 +676,35 @@
       },
       {
         "netclass": "Supply",
-        "pattern": "/12V_IN"
+        "pattern": "*/12V_IN"
       },
       {
         "netclass": "Supply",
-        "pattern": "/3V3_IN"
+        "pattern": "*/3V3_IN"
       },
       {
         "netclass": "Analog",
-        "pattern": "/ACS_A"
+        "pattern": "*/ACS_A"
       },
       {
         "netclass": "Analog",
-        "pattern": "/ACS_B"
+        "pattern": "*/ACS_B"
       },
       {
         "netclass": "Analog",
-        "pattern": "/CN_ACS_A"
+        "pattern": "*/CN_ACS_A"
       },
       {
         "netclass": "Analog",
-        "pattern": "/CN_ACS_B"
+        "pattern": "*/CN_ACS_B"
       },
       {
         "netclass": "Analog",
-        "pattern": "/VOC_A"
+        "pattern": "*/VOC_A"
       },
       {
         "netclass": "Analog",
-        "pattern": "/VOC_B"
+        "pattern": "*/VOC_B"
       }
     ]
   },
@@ -793,7 +793,7 @@
       "include_excluded_from_bom": true,
       "name": "Default Editing",
       "sort_asc": true,
-      "sort_field": "\ucc38\uc870"
+      "sort_field": "참조"
     },
     "bus_aliases": {},
     "connection_grid_size": 50.0,
@@ -843,14 +843,6 @@
     [
       "8e2e513e-12cb-4d87-93f3-5bc422cebe6a",
       "RotorStator_PowerControl"
-    ],
-    [
-      "1c73ce4e-92f6-4224-aadf-68b129c0692a",
-      "A\uc0c1"
-    ],
-    [
-      "890379d1-52b0-4eaf-83e3-494d245e1fd4",
-      "B\uc0c1"
     ]
   ],
   "text_variables": {
