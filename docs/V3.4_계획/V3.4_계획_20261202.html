@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>V3.4_계획_20261202</title><style>body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;max-width:1000px;margin:24px auto;padding:0 20px;line-height:1.65;color:#1d2420}
+h1{border-bottom:2px solid #11713c;padding-bottom:6px}h2{border-bottom:1px solid #ccd;padding-bottom:4px;margin-top:32px}
+table{border-collapse:collapse;margin:10px 0;font-size:14px}th,td{border:1px solid #bbb;padding:5px 9px;vertical-align:top}th{background:#eef3ef}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;font-size:90%}pre{background:#f5f5f5;padding:10px;overflow:auto;border-radius:4px}pre code{background:none;padding:0}
+blockquote{border-left:4px solid #11713c;margin:8px 0;padding:2px 12px;color:#444;background:#f6faf7}img{max-width:100%}
+.top{font-size:13px;color:#666}</style></head><body><div class="top"><a href="../_보고서_목차.html">← 보고서 목차</a> · 원본: V3.4_계획_20261202.md</div>
+<h1>RotorStator V3.4 계획 (2026-12-02, 승인 전)</h1>
+<p>V3.3 보드 두 장(Stator·Rotor)을 PCB 한 장(340×125mm, 4층, 2oz)에 넣는다. 전원 입력은 하나로 합친다(연철님 "② 공통부 합치기").<br>그림: <code>V3.4_배치안.png</code> (<code>floorplan.py</code>)</p>
+<h2>정한 것</h2>
+<table><tr><th>항목</th><th>내용</th><th>누가</th></tr>
+<tr><td>배치</td><td>왼쪽 Stator(V3.3 배치 그대로, 부품 번호 그대로), 오른쪽 Rotor(V3.3 그대로, 부품 번호 +100)</td><td>연철님</td></tr>
+<tr><td>배터리 입력</td><td>큰 단자 1조: <strong>Würth REDCUBE M6 7461098 (250A) ×2</strong>(+/−), 링 단자 볼트 체결. 통합보드 사양(11-30)의 48V 입력과 같은 부품이고 풋프린트도 이미 있다(<code>통합보드_V1\KiCad\MD_INT.pretty</code>)</td><td>종류는 연철님, 품번은 내가</td></tr>
+<tr><td>역접 보호</td><td>IRFB4110 4개 병렬(Stator Q1·Q2 + Rotor Q101·Q102). 윗변 왼쪽에 2개, 아랫변 왼쪽에 2개. BAT− 단자에서 위아래로 BAT_N 띠(F·B)</td><td>내가</td></tr>
+<tr><td>48V 벌크 캡</td><td><strong>470µF 4개 유지</strong>(세트마다 2개, 각 브리지 옆). 이유: 지금 V3.3 두 장과 같은 수량이다(늘리지 않음). 두 브리지 묶음이 170mm 떨어져 있어서 캡이 한쪽에만 있으면 먼 쪽 스위칭 전류 고리가 길어진다</td><td>내가</td></tr>
+<tr><td>제어</td><td><strong>12V/3V3 입력(J2와 보호 부품)만 하나로</strong>, 세트마다 J3(ESP 신호)·ESD·입력 필터·켤 때 지연(U9)은 그대로 따로. 이유: 한 세트의 FAULT·지연 동작이 다른 세트를 멈추지 않게, 지금 ESP 펌웨어·케이블과 그대로 맞게</td><td>내가</td></tr>
+<tr><td>ESP 커넥터</td><td>Stator J3와 공통 J2는 가운데 윗변으로 옮긴다(이음매라 오른쪽 변을 못 씀). Rotor J103은 오른쪽 변 그대로. Rotor 쪽 12V 입력 부품(J102 등)은 없앤다</td><td>내가</td></tr>
+<tr><td>48V 길</td><td>In2 48V 판을 따라 Rotor까지 간다. Stator 오른쪽 제어 구역(x140~170)의 In2는 지금 GND다. 위쪽 띠(y15~40)만 48V로 바꿔 통로를 낸다</td><td>내가</td></tr>
+<tr><td>회로도</td><td>계층형. 루트(공통 전원 입력·12V 입력) → Stator 시트(J3·ESD·지연) → Stator_Phase_A/B, Rotor 시트 → Rotor_Phase_A/B. 시트마다 별도 파일</td><td>11-30 방식</td></tr>
+<tr><td>고정 구멍</td><td>네 모서리 + 가운데 위아래(6개 안팎). 배치 때 확정</td><td>내가</td></tr>
+</table>
+<h2>주의 / 확인할 것</h2>
+<ul><li>
+REDCUBE는 <strong>압입(press-fit)</strong> 부품이라 납땜이 아니라 프레스로 눌러 끼운다. 직접 조립한다면 공구가 있는지 확인해야 한다. 없으면 납땜형(THR) REDCUBE로 바꿀 수 있다(풋프린트를 새로 그려야 함).
+</li><li>
+기동 순간 합산 약 200~250A다. 역접 FET 4개 병렬이면 약 0.9mΩ이다(IRFB4110 3.7mΩ ÷ 4). 250A 순간에 약 58W, 연속 80A면 약 6W다. 방열판 줄에 같이 붙인다.
+</li><li>
+48V가 Stator 쪽을 지나 Rotor까지 약 200mm 간다. 2oz 판 기준 약 0.6mΩ으로 추정하고, 125A에서 약 0.08V가 떨어진다. 배치 뒤 실제 판 모양으로 다시 계산한다.
+</li><li>
+300mm가 넘는 4층 기판은 업체에 따라 값이나 가능 여부가 다를 수 있다. 아직 확인 안 함.
+</li></ul>
+<h2>순서 (승인 뒤)</h2>
+<ol><li>
+<code>KICADVER-RotorStator_V3.4</code> 폴더 생성(V3.3 복사)
+</li><li>
+회로도: 세트 시트 2개 + 상 시트 4개, Rotor +100, 공통부 합치기
+</li><li>
+PCB: V3.3 배치·배선을 스크립트로 2벌 놓기 → 이음매·입력 부품 옮기기 → 전원 판 잇기 → 옮긴 커넥터 배선
+</li><li>
+점검: ERC·DRC·회로도 일치·V3.3 대비 넷 비교(세트별)·48V 간격·전류 길
+</li><li>
+그림·보고서
+</li></ol>
+<hr>
+<h1>압축안 (2026-12-02 11:00, 연철님 "더 줄여봐, 통합보드급도 오케이") — <strong>11:05 승인("승인, 새 대화로")</strong></h1>
+<p>그림: <code>V3.4_압축안.png</code> (<code>floorplan_compact.py</code>)</p>
+<h2>개념 (약 200×135mm, 340×125 대비 면적 −36%)</h2>
+<ul><li>
+부품과 회로는 V3.3 두 세트 그대로 쓰고, 공통 입력은 위 계획과 같다. 배치와 배선은 새로 한다.
+</li><li>
+긴 변 두 곳(위·아래)에 FET를 한 줄씩 세운다. 줄마다 역접 FET 2개 + H브리지 2개(다리 HS·LS 2개씩이 모터 XT90 양옆)다.
+<ul><li>
+위: Stator B상 · Rotor B상 / 아래: Stator A상 · Rotor A상
+</li><li>
+TO-220 간격은 14 → 12.7mm로 줄인다. 방열판은 변마다 한 줄이다.
+</li></ul>
+</li><li>
+가운데 띠: 470µF ×4, 공통 12V/3V3 입력, 켤 때 지연 ×2, 입력 필터 ×2
+</li><li>
+왼쪽 변: REDCUBE BAT− / BAT+ / 오른쪽 변: J3(Stator), J103(Rotor), J2(12V)
+</li><li>
+뒷면: A89500 ×8, 게이트 부품, 디버깅 헤더 ×16, ACS ×4
+</li></ul>
+<h2>바뀌는 점 / 위험</h2>
+<ul><li>
+V3.3에서 손으로 맞춘 게이트 루프·헤더 배선을 처음부터 다시 한다(통합보드 V1의 bridge_fix 방식 응용). 검증도 처음부터 다시다.
+</li><li>
+방열판 한 줄에 FET 10개다(지금은 170mm에 6개). 길이당 발열이 약 1.4배라 방열판을 더 키워야 할 수 있다.
+</li><li>
+모터 출력·48V 길은 오히려 짧아진다(브리지 4개가 200mm 안에 다 있음).
+</li><li>
+크기는 개념 계산 값이다. 배치를 해 보면 ±10mm 달라질 수 있다.
+</li></ul>
+<h2>진행 순서 (승인 뒤, 여러 번에 나눠서)</h2>
+<ol><li>
+회로도(세트 시트 2 + 상 시트 4, 공통부) → ERC
+</li><li>
+배치 스크립트: 다리 단위 고정 배치(FET·드라이버·게이트 R·제너·부트캡) + 가운데·변 부품 → 미리보기 승인
+</li><li>
+전원 판(In2 48V, In1 GND, F 상 출력·48V 섬, BAT_N 띠) + 게이트 루프 손배선 → 나머지 Freerouting(최적화 끔) → 헤더 격자 라우터
+</li><li>
+점검(ERC·DRC·회로도 일치·V3.3 대비 세트별 넷·48V 간격·전류 길·다리별 게이트 루프 길이) → 보고서
+</li></ol>
+</body></html>

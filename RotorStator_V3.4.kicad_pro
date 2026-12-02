@@ -472,7 +472,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "V2_MotorDriver.kicad_pro",
+    "filename": "RotorStator_V3.4.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -660,7 +660,7 @@
       },
       {
         "netclass": "Gate",
-        "pattern": "*/G_REV"
+        "pattern": "*/G_REV*"
       },
       {
         "netclass": "Supply",
@@ -831,9 +831,9 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "V2_MotorDriver.kicad_sch",
-        "name": "RotorStator_PowerControl",
-        "uuid": "8e2e513e-12cb-4d87-93f3-5bc422cebe6a"
+        "filename": "RotorStator_V3.4.kicad_sch",
+        "name": "Root",
+        "uuid": "12413c7c-d9fa-475e-9711-195a9ebc4dcd"
       }
     ],
     "used_designators": "",
@@ -841,8 +841,8 @@
   },
   "sheets": [
     [
-      "8e2e513e-12cb-4d87-93f3-5bc422cebe6a",
-      "RotorStator_PowerControl"
+      "12413c7c-d9fa-475e-9711-195a9ebc4dcd",
+      "Root"
     ]
   ],
   "text_variables": {
