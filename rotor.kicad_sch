@@ -4,8 +4,137 @@
 	(generator_version "10.0")
 	(uuid "2a358810-7353-4c5f-a84c-e44437405606")
 	(paper "A3")
-	(title_block (title "Rotor") (date "2026-12-02") (rev "V3.4") (company "M-Waves") (comment 1 "Rotor set: J103 ESP signals, ESD U101/U102, delay U109, bulk C101/C102, TVS D102, bleeder R140/R141"))
+	(title_block
+		(title "Rotor")
+		(date "2026-12-04")
+		(rev "V3.5")
+		(company "M-Waves")
+		(comment 1 "Rotor set: J103, ESD U101/U102, delay U109, bulk C101/102/154/155, D102, R140/141")
+	)
 	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x10"
 			(pin_names
 				(offset 1.016)
@@ -2387,32 +2516,512 @@
 			)
 			(embedded_fonts no)
 		)
-	)
-	(text "C1+C2 < 10 V in ~35 s, 0.17 W"
-		(exclude_from_sim no)
-		(at 89.04 84 0)
-		(effects
-			(font
-				(size 1.3 1.3)
-			)
-			(justify left bottom)
+		(symbol "Transistor_FET:Q_PMOS_GSD"
+		(pin_names
+			(offset 0)
+			(hide yes)
 		)
-		(uuid "16b7b59a-2acd-4f06-86a2-40823d54ea19")
-	)
-	(text "Bleeder R40+R41 = 20k"
 		(exclude_from_sim no)
-		(at 89.04 81 0)
-		(effects
-			(font
-				(size 1.3 1.3)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
-			(justify left bottom)
 		)
-		(uuid "705422e1-3de7-4107-8a7d-83577da4174e")
+		(property "Value" "Q_PMOS_GSD"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "P-MOSFET transistor, gate/source/drain"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "transistor PMOS P-MOS P-MOSFET"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Q_PMOS_GSD_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 1.778) (xy 3.302 1.778) (xy 3.302 -1.778) (xy 0.762 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.286 0) (xy 1.27 0.381) (xy 1.27 -0.381) (xy 2.286 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 -0.381) (xy 3.683 -0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 -0.381) (xy 2.921 0.254) (xy 3.683 0.254) (xy 3.302 -0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Q_PMOS_GSD_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Device:LED"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LED_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 	)
 	(text "Delayed enable: drivers held off (RESETn low) until 3V3 >= 3.07 V for ~0.57 s (CT 100nF), and again when 3V3 drops"
 		(exclude_from_sim no)
-		(at 129.54 131 0)
+		(at 101.6 143.7 0)
 		(effects
 			(font
 				(size 1.3 1.3)
@@ -2421,9 +3030,20 @@
 		)
 		(uuid "07bda223-74e7-4394-9882-51c07682de67")
 	)
+	(text "Bleeder R140+R141 = 20k (Stator + Rotor = 10k on +48V)"
+		(exclude_from_sim no)
+		(at 134.62 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2a3d1b2b-bcfe-447f-bd85-dd4066ed0791")
+	)
 	(text "BAT54C keeps nEN_A / nEN_B separate (ACS FAULT of one bridge does not stop the other). Low level = ~0.35 V < VIL 1.0 V"
 		(exclude_from_sim no)
-		(at 129.54 134 0)
+		(at 101.6 146.7 0)
 		(effects
 			(font
 				(size 1.3 1.3)
@@ -2432,6 +3052,83 @@
 		)
 		(uuid "3d3d9b23-f2bf-4c66-aac9-d6589ceb32cf")
 	)
+	(text "8 x 390uF -> below 10 V about 50 s after 48 V off, 0.17 W at 58.4 V"
+		(exclude_from_sim no)
+		(at 134.62 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6fa47434-93c6-4644-b42b-c13cc282ebd4")
+	)
+	(text "Bulk: C101/C102/C154/C155 Rubycon ZLH 390uF 100V 16x25,"
+		(exclude_from_sim no)
+		(at 40.64 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6ffc0030-96b7-4772-ac6f-f98b6ba6d9a7")
+	)
+	(text "Rotor_Phase_A: drivers U103/U104, FETs Q103-Q106, ACS U107/U113, motor J104, debug J106-J109"
+		(exclude_from_sim no)
+		(at 63.5 207.01 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "883ac10c-b5dd-49bc-916e-cd1810037be8")
+	)
+	(text "J103 = Rotor ESP cable (JST XH 10P, same pinout as V3.3 J3). U109 delay: Rotor drivers wait for 3V3 (shared J2) like V3.3."
+		(exclude_from_sim no)
+		(at 25.4 220.98 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "b9fb8685-12f4-498e-82ca-fa393860d4b6")
+	)
+	(text "Rotor set = one V3.3 power board minus the common input (battery, reverse FETs, 12V/3V3 input J2 are on the top sheet). Rotor references = V3.3 + 100."
+		(exclude_from_sim no)
+		(at 25.4 215.9 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "bb4a952c-8e99-44ab-8681-0b046ce36d64")
+	)
+	(text "2 per bridge, 2.21 A rms @100 kHz each. TVS D102 SMDJ60A"
+		(exclude_from_sim no)
+		(at 40.64 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c15edc0f-a0ee-4b51-bbe5-49ca5ac10a7e")
+	)
+	(text "Rotor_Phase_B: drivers U105/U106, FETs Q107-Q110, ACS U108/U114, motor J105, debug J110-J113"
+		(exclude_from_sim no)
+		(at 228.6 207.01 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "ce539dff-848f-44ad-9ff1-ce58baf1b00d")
+	)
 	(junction
 		(at 45.72 62.23)
 		(diameter 0)
@@ -2439,158 +3136,56 @@
 		(uuid "2f0bb8dd-34b5-440a-bffd-aca0de7a43d1")
 	)
 	(junction
-		(at 182.88 114.3)
+		(at 101.6 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "7f1f419a-8eee-4832-82d8-c1ac4ca2dd92")
+		(uuid "305025ae-bdca-4eee-ab3d-6e7c4ab0663d")
 	)
 	(junction
-		(at 60.96 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5df49cab-209d-41a7-b0d5-4ed5e92b6aba")
-	)
-	(junction
-		(at 152.4 101.6)
+		(at 152.4 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5bcc90ae-2f08-44d8-8e33-4587a8d8e06c")
 	)
 	(junction
-		(at 60.96 62.23)
+		(at 182.88 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "557c752e-3c19-4c99-9aea-d65c8679efb7")
+		(uuid "7f1f419a-8eee-4832-82d8-c1ac4ca2dd92")
 	)
 	(junction
-		(at 76.2 49.53)
+		(at 121.92 49.53)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b22d4ab3-ce12-42c3-b1e2-b3379a97f159")
+		(uuid "9f3b5e9d-2dbb-4d20-963c-515fa852a91a")
 	)
-	(no_connect
-		(at 157.48 114.3)
-		(uuid "47feba45-1e25-4f24-b290-8a774f0c2b12")
+	(junction
+		(at 81.28 62.23)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a3eee9bc-54dd-4c9a-919b-c78d4d2626c9")
+	)
+	(junction
+		(at 81.28 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c0c53c06-e34f-4bc4-8774-f3d7169f4217")
+	)
+	(junction
+		(at 101.6 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f9939d21-76cd-4e6f-b7b3-9dde37aeb8da")
 	)
 	(wire
 		(pts
-			(xy 45.72 52.07) (xy 45.72 49.53)
+			(xy 182.88 124.46) (xy 198.12 124.46)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b1103ec3-8474-4457-99bb-24e12585984e")
-	)
-	(wire
-		(pts
-			(xy 45.72 62.23) (xy 60.96 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "56ac10ef-742f-405d-bc88-ea1a087041aa")
-	)
-	(wire
-		(pts
-			(xy 167.64 101.6) (xy 167.64 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc413f2e-9b38-405b-ba24-77847f90a3e5")
-	)
-	(wire
-		(pts
-			(xy 289.56 25.4) (xy 287.02 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3e730ffa-56fb-4a50-a0d5-85e6f55bd84b")
-	)
-	(wire
-		(pts
-			(xy 76.2 59.69) (xy 76.2 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d2f4bd6e-19df-4ad2-af9f-cb0250774bb8")
-	)
-	(wire
-		(pts
-			(xy 299.72 96.52) (xy 299.72 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33ef58f4-80d2-4d11-90cc-c00665d46a64")
-	)
-	(wire
-		(pts
-			(xy 45.72 49.53) (xy 60.96 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a8656816-190b-4dff-b9a9-f8d0e077697a")
-	)
-	(wire
-		(pts
-			(xy 45.72 59.69) (xy 45.72 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "27d0ab7f-65c8-479d-af40-83263048843f")
-	)
-	(wire
-		(pts
-			(xy 182.88 110.49) (xy 182.88 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4376435a-0cf2-48c3-a531-4e424b8dc6bd")
-	)
-	(wire
-		(pts
-			(xy 289.56 40.64) (xy 287.02 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ee793fa-ab4d-4583-ad0e-60c28122039f")
-	)
-	(wire
-		(pts
-			(xy 289.56 30.48) (xy 287.02 30.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "93bc6b0d-53fe-4ffa-840f-dae515506840")
-	)
-	(wire
-		(pts
-			(xy 304.8 96.52) (xy 304.8 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e26c105a-9b43-495d-b811-9c4e97b391be")
+		(uuid "0151c9da-04e9-45bd-8b0b-5a0c8df92fd9")
 	)
 	(wire
 		(pts
@@ -2604,173 +3199,13 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 45.72) (xy 287.02 45.72)
+			(xy 215.9 177.8) (xy 228.6 177.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "77058939-e2bb-4791-8a1a-7d646f4d8776")
-	)
-	(wire
-		(pts
-			(xy 152.4 111.76) (xy 152.4 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1eb6d6a1-d67d-466a-8fb4-9cec0c33f660")
-	)
-	(wire
-		(pts
-			(xy 264.16 106.68) (xy 264.16 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d57b5b39-90bd-403b-9589-a27fb6ce1629")
-	)
-	(wire
-		(pts
-			(xy 266.7 96.52) (xy 266.7 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b17c8b78-9c79-4bc0-b198-ab0450512fa4")
-	)
-	(wire
-		(pts
-			(xy 60.96 62.23) (xy 76.2 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b4e961c0-183f-4fde-b6ca-08989a867ab2")
-	)
-	(wire
-		(pts
-			(xy 190.5 109.22) (xy 190.5 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b5427c87-6d63-4a35-be47-a3b9e54531ff")
-	)
-	(wire
-		(pts
-			(xy 45.72 73.66) (xy 45.72 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6596ca74-8d53-4bd4-9b08-4171020cb289")
-	)
-	(wire
-		(pts
-			(xy 259.08 96.52) (xy 259.08 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61af741b-a765-4894-8bcd-6939a775bf56")
-	)
-	(wire
-		(pts
-			(xy 76.2 52.07) (xy 76.2 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a9a364d5-9749-4f73-960f-afc2e04dce04")
-	)
-	(wire
-		(pts
-			(xy 299.72 106.68) (xy 299.72 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "db9e08cf-1816-40d8-b49f-afe86732ee7d")
-	)
-	(wire
-		(pts
-			(xy 264.16 96.52) (xy 264.16 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4466c28-5dfc-49f8-a440-683b7fc294af")
-	)
-	(wire
-		(pts
-			(xy 157.48 116.84) (xy 152.4 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8cf48fb8-4134-4fd2-92a1-cee2ff5955b1")
-	)
-	(wire
-		(pts
-			(xy 60.96 52.07) (xy 60.96 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e9ad6d49-54f5-46a7-88cf-0232b29a7b38")
-	)
-	(wire
-		(pts
-			(xy 157.48 111.76) (xy 152.4 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d2eaa1c5-ed5f-4180-aa71-001287c4bf50")
-	)
-	(wire
-		(pts
-			(xy 152.4 101.6) (xy 167.64 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3229dca4-2e01-4bba-9c71-92910c71e5b7")
-	)
-	(wire
-		(pts
-			(xy 289.56 48.26) (xy 287.02 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "912f155f-98cf-4d51-9b73-0f27c2de3bdd")
-	)
-	(wire
-		(pts
-			(xy 294.64 96.52) (xy 294.64 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26c9680e-2e3f-4d85-953f-6785a07016ba")
+		(uuid "0b32d461-5561-4635-823f-daef335eab33")
 	)
 	(wire
 		(pts
@@ -2784,6 +3219,26 @@
 	)
 	(wire
 		(pts
+			(xy 60.96 62.23) (xy 81.28 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0feb9822-d84a-4354-b72b-be359dacc33f")
+	)
+	(wire
+		(pts
+			(xy 215.9 182.88) (xy 228.6 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "106eab6d-358a-46ea-9f8b-491b0dafab6d")
+	)
+	(wire
+		(pts
 			(xy 289.56 38.1) (xy 287.02 38.1)
 		)
 		(stroke
@@ -2794,47 +3249,7 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 102.87) (xy 142.24 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fdc64730-b02e-4887-a4b5-49fe0f9ef878")
-	)
-	(wire
-		(pts
-			(xy 289.56 35.56) (xy 287.02 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b0516f61-bbd1-4f23-9f31-324da21cf8bd")
-	)
-	(wire
-		(pts
-			(xy 60.96 49.53) (xy 76.2 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f0c67815-4d67-4298-87e7-4345c441fb24")
-	)
-	(wire
-		(pts
-			(xy 205.74 109.22) (xy 205.74 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a7c089e9-6ff1-49c0-a45e-2a4c6d04f781")
-	)
-	(wire
-		(pts
-			(xy 142.24 101.6) (xy 152.4 101.6)
+			(xy 142.24 111.76) (xy 152.4 111.76)
 		)
 		(stroke
 			(width 0)
@@ -2844,33 +3259,33 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 59.69) (xy 60.96 62.23)
+			(xy 152.4 121.92) (xy 152.4 111.76)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5beca514-85fd-429e-bbc0-f7c9415b2b11")
+		(uuid "1eb6d6a1-d67d-466a-8fb4-9cec0c33f660")
 	)
 	(wire
 		(pts
-			(xy 104.14 64.77) (xy 104.14 67.31)
+			(xy 81.28 62.23) (xy 101.6 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2d7b389e-76bd-4903-bb52-e5a048477f1a")
+		(uuid "1fb3c586-8076-4ff9-a736-76d0df39e84f")
 	)
 	(wire
 		(pts
-			(xy 289.56 43.18) (xy 287.02 43.18)
+			(xy 294.64 96.52) (xy 294.64 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "77df6fcf-2668-48b0-9c48-f996919c1813")
+		(uuid "26c9680e-2e3f-4d85-953f-6785a07016ba")
 	)
 	(wire
 		(pts
@@ -2884,13 +3299,183 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 114.3) (xy 198.12 114.3)
+			(xy 45.72 59.69) (xy 45.72 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0151c9da-04e9-45bd-8b0b-5a0c8df92fd9")
+		(uuid "27d0ab7f-65c8-479d-af40-83263048843f")
+	)
+	(wire
+		(pts
+			(xy 142.24 57.15) (xy 142.24 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "289212ac-aa50-40cc-b374-7deff5accc41")
+	)
+	(wire
+		(pts
+			(xy 142.24 64.77) (xy 142.24 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d7b389e-76bd-4903-bb52-e5a048477f1a")
+	)
+	(wire
+		(pts
+			(xy 289.56 40.64) (xy 287.02 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ee793fa-ab4d-4583-ad0e-60c28122039f")
+	)
+	(wire
+		(pts
+			(xy 152.4 111.76) (xy 167.64 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3229dca4-2e01-4bba-9c71-92910c71e5b7")
+	)
+	(wire
+		(pts
+			(xy 299.72 96.52) (xy 299.72 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33ef58f4-80d2-4d11-90cc-c00665d46a64")
+	)
+	(wire
+		(pts
+			(xy 81.28 49.53) (xy 101.6 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3910d343-86d8-477f-ac74-0c42df4faac1")
+	)
+	(wire
+		(pts
+			(xy 289.56 25.4) (xy 287.02 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e730ffa-56fb-4a50-a0d5-85e6f55bd84b")
+	)
+	(wire
+		(pts
+			(xy 177.8 124.46) (xy 182.88 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4232566b-4a07-49e3-bab1-7a2eedc4bac8")
+	)
+	(wire
+		(pts
+			(xy 215.9 172.72) (xy 228.6 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "436baeb6-24da-4211-89c7-b224c53663c9")
+	)
+	(wire
+		(pts
+			(xy 182.88 120.65) (xy 182.88 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4376435a-0cf2-48c3-a531-4e424b8dc6bd")
+	)
+	(wire
+		(pts
+			(xy 81.28 52.07) (xy 81.28 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49e0443e-350b-4f89-8aa2-539a8fe38a26")
+	)
+	(wire
+		(pts
+			(xy 101.6 59.69) (xy 101.6 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4cb64f4d-2bd3-48bf-9275-f320814c524a")
+	)
+	(wire
+		(pts
+			(xy 215.9 167.64) (xy 228.6 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52765d84-5830-4f73-bf92-bd9e2718fb92")
+	)
+	(wire
+		(pts
+			(xy 50.8 177.8) (xy 63.5 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56421687-ef64-4976-9010-d55f9716a523")
+	)
+	(wire
+		(pts
+			(xy 45.72 62.23) (xy 60.96 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56ac10ef-742f-405d-bc88-ea1a087041aa")
+	)
+	(wire
+		(pts
+			(xy 121.92 52.07) (xy 121.92 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57e8a385-214b-4f39-aa49-068d15f81d79")
+	)
+	(wire
+		(pts
+			(xy 60.96 59.69) (xy 60.96 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c6b27cb-19a5-41fb-948f-5b36243266de")
 	)
 	(wire
 		(pts
@@ -2904,13 +3489,133 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 96.52) (xy 297.18 93.98)
+			(xy 259.08 96.52) (xy 259.08 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a304eae5-733b-4f48-8886-4cb82958d1da")
+		(uuid "61af741b-a765-4894-8bcd-6939a775bf56")
+	)
+	(wire
+		(pts
+			(xy 45.72 73.66) (xy 45.72 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6596ca74-8d53-4bd4-9b08-4171020cb289")
+	)
+	(wire
+		(pts
+			(xy 81.28 59.69) (xy 81.28 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75920d16-d4b2-4ad2-8cae-c931cf0e8635")
+	)
+	(wire
+		(pts
+			(xy 289.56 45.72) (xy 287.02 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77058939-e2bb-4791-8a1a-7d646f4d8776")
+	)
+	(wire
+		(pts
+			(xy 289.56 43.18) (xy 287.02 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77df6fcf-2668-48b0-9c48-f996919c1813")
+	)
+	(wire
+		(pts
+			(xy 50.8 182.88) (xy 63.5 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fbd6603-97e2-4499-839e-8c6d80617600")
+	)
+	(wire
+		(pts
+			(xy 101.6 62.23) (xy 121.92 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80398ecb-cb88-4fa6-9616-d543b1cb3b69")
+	)
+	(wire
+		(pts
+			(xy 157.48 127) (xy 152.4 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8cf48fb8-4134-4fd2-92a1-cee2ff5955b1")
+	)
+	(wire
+		(pts
+			(xy 121.92 59.69) (xy 121.92 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d529ddd-8b69-4e40-aece-4c0e26ceb694")
+	)
+	(wire
+		(pts
+			(xy 50.8 193.04) (xy 63.5 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90b87696-a6ec-484d-9c6f-27b9e940d095")
+	)
+	(wire
+		(pts
+			(xy 289.56 48.26) (xy 287.02 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "912f155f-98cf-4d51-9b73-0f27c2de3bdd")
+	)
+	(wire
+		(pts
+			(xy 289.56 30.48) (xy 287.02 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93bc6b0d-53fe-4ffa-840f-dae515506840")
+	)
+	(wire
+		(pts
+			(xy 50.8 172.72) (xy 63.5 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96313fb6-4865-4829-9f60-80664432fa4f")
 	)
 	(wire
 		(pts
@@ -2924,36 +3629,276 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 114.3) (xy 182.88 114.3)
+			(xy 297.18 96.52) (xy 297.18 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4232566b-4a07-49e3-bab1-7a2eedc4bac8")
+		(uuid "a304eae5-733b-4f48-8886-4cb82958d1da")
 	)
-	(label "nEN_B"
-		(at 205.74 101.6 0)
+	(wire
+		(pts
+			(xy 60.96 52.07) (xy 60.96 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af60cb02-c4ea-45b5-8a4b-62d8da05141c")
+	)
+	(wire
+		(pts
+			(xy 289.56 35.56) (xy 287.02 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0516f61-bbd1-4f23-9f31-324da21cf8bd")
+	)
+	(wire
+		(pts
+			(xy 45.72 52.07) (xy 45.72 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1103ec3-8474-4457-99bb-24e12585984e")
+	)
+	(wire
+		(pts
+			(xy 266.7 96.52) (xy 266.7 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b17c8b78-9c79-4bc0-b198-ab0450512fa4")
+	)
+	(wire
+		(pts
+			(xy 190.5 106.68) (xy 190.5 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5427c87-6d63-4a35-be47-a3b9e54531ff")
+	)
+	(wire
+		(pts
+			(xy 60.96 49.53) (xy 81.28 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b971f9d1-7dce-4a24-b4ee-f3dc47563e28")
+	)
+	(wire
+		(pts
+			(xy 167.64 111.76) (xy 167.64 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc413f2e-9b38-405b-ba24-77847f90a3e5")
+	)
+	(wire
+		(pts
+			(xy 45.72 49.53) (xy 60.96 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf57d993-9d06-462a-acbe-19f0da3b4662")
+	)
+	(wire
+		(pts
+			(xy 157.48 124.46) (xy 139.7 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c16e7a1d-ffad-4101-95ac-1329db89b25f")
+	)
+	(wire
+		(pts
+			(xy 101.6 52.07) (xy 101.6 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c49486ce-8b14-4bae-81e3-9f45ecde2012")
+	)
+	(wire
+		(pts
+			(xy 50.8 187.96) (xy 63.5 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8d42472-b282-4426-b262-a2a9752cbebe")
+	)
+	(wire
+		(pts
+			(xy 215.9 187.96) (xy 228.6 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cfe4860b-1a0f-4edb-9e96-daaa89564d8c")
+	)
+	(wire
+		(pts
+			(xy 50.8 167.64) (xy 63.5 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d04f392a-1088-45ae-b82d-23215f27cae2")
+	)
+	(wire
+		(pts
+			(xy 157.48 121.92) (xy 152.4 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2eaa1c5-ed5f-4180-aa71-001287c4bf50")
+	)
+	(wire
+		(pts
+			(xy 215.9 193.04) (xy 228.6 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3c6a2cb-deb0-4855-96fc-baefa6db3734")
+	)
+	(wire
+		(pts
+			(xy 264.16 106.68) (xy 264.16 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d57b5b39-90bd-403b-9589-a27fb6ce1629")
+	)
+	(wire
+		(pts
+			(xy 299.72 106.68) (xy 299.72 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db9e08cf-1816-40d8-b49f-afe86732ee7d")
+	)
+	(wire
+		(pts
+			(xy 304.8 96.52) (xy 304.8 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e26c105a-9b43-495d-b811-9c4e97b391be")
+	)
+	(wire
+		(pts
+			(xy 205.74 106.68) (xy 205.74 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4412cc3-c9b4-44bd-8aa1-e4a6a09823bf")
+	)
+	(wire
+		(pts
+			(xy 101.6 49.53) (xy 121.92 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e52ff730-9ae2-4524-a1de-d7246c2469a7")
+	)
+	(wire
+		(pts
+			(xy 264.16 96.52) (xy 264.16 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4466c28-5dfc-49f8-a440-683b7fc294af")
+	)
+	(wire
+		(pts
+			(xy 121.92 49.53) (xy 142.24 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "faaa923b-3ab0-4495-ba6f-e47ec18f335e")
+	)
+	(wire
+		(pts
+			(xy 142.24 113.03) (xy 142.24 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdc64730-b02e-4887-a4b5-49fe0f9ef878")
+	)
+	(label "CN_BL_HS"
+		(at 215.9 167.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "64e7f9d4-51ca-4411-aab3-77cde909610a")
+		(uuid "019136b2-b0b7-4dba-b531-08bcb17a5fd0")
 	)
-	(label "CN_BR_LS"
-		(at 287.02 43.18 180)
+	(label "nEN_B"
+		(at 215.9 193.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "54bc77f7-0983-4b09-9c79-86e04e853980")
+		(uuid "0987d62a-50e9-4749-b7f1-591c8e908666")
+	)
+	(label "nEN_A"
+		(at 190.5 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0bf328a4-8583-46a0-97a9-d48ad06f67c5")
 	)
 	(label "nRST_DLY"
-		(at 186.69 114.3 0)
+		(at 186.69 124.46 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2963,124 +3908,14 @@
 		(uuid "0c4df86b-5c46-4712-9ab6-2544a315d07a")
 	)
 	(label "CN_AL_HS"
-		(at 287.02 30.48 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "926e5118-c822-46db-95a6-cde5da3a0904")
-	)
-	(label "CN_BL_LS"
-		(at 294.64 93.98 90)
+		(at 50.8 167.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "428b820c-673c-425c-a6e5-bceeabfafeb6")
-	)
-	(label "CN_BL_LS"
-		(at 287.02 38.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2375b0ce-a55b-4f97-ba58-8e23b7cc09b2")
-	)
-	(label "CN_AL_LS"
-		(at 287.02 27.94 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "83d9e91a-fe1d-4295-a7aa-77556c143438")
-	)
-	(label "CN_ACS_A"
-		(at 287.02 25.4 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "aebc2b6b-9d2c-498c-be09-8371a9590cb9")
-	)
-	(label "CN_AR_HS"
-		(at 287.02 35.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6c52987e-44f5-4fff-ace9-f615da59bb94")
-	)
-	(label "nEN_A"
-		(at 190.5 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0bf328a4-8583-46a0-97a9-d48ad06f67c5")
-	)
-	(label "CN_ACS_B"
-		(at 304.8 93.98 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "907d9be1-3fe2-4ef1-b0d5-218b93b7a3b9")
-	)
-	(label "CN_BR_LS"
-		(at 299.72 93.98 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9ac0f3cf-214f-4178-acdb-baa0ead1b287")
-	)
-	(label "CN_ACS_A"
-		(at 259.08 93.98 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "79b3f181-c2ed-468f-bcf9-08c04c98dee3")
-	)
-	(label "CN_AL_LS"
-		(at 261.62 93.98 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1c1a65c7-e48b-475b-a886-6131cd9b985d")
-	)
-	(label "CN_AR_LS"
-		(at 287.02 33.02 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b1f30e75-6a17-4e95-9c6b-d4f3c88582ae")
+		(uuid "0c841627-e836-4224-a13a-8069e3055a73")
 	)
 	(label "CN_AR_HS"
 		(at 269.24 93.98 90)
@@ -3091,56 +3926,6 @@
 			(justify left bottom)
 		)
 		(uuid "0d048117-3610-4846-852a-47fa8eae0169")
-	)
-	(label "CN_BL_HS"
-		(at 297.18 93.98 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4257e334-19e8-498b-8879-b6fd6d3061ab")
-	)
-	(label "CN_AR_LS"
-		(at 266.7 93.98 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fd80bf41-4405-4e1a-b1be-d3a88954a70e")
-	)
-	(label "CN_AL_HS"
-		(at 264.16 93.98 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9e31da69-4c30-467d-8a39-5d755d0c1b9d")
-	)
-	(label "CN_BL_HS"
-		(at 287.02 40.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8a349304-c47a-45b2-9ad9-51b37cfd6e4e")
-	)
-	(label "CN_BR_HS"
-		(at 287.02 45.72 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "87c2ce7b-8aaf-4a87-a509-dcd00577df16")
 	)
 	(label "CN_ACS_B"
 		(at 287.02 48.26 180)
@@ -3162,19 +3947,289 @@
 		)
 		(uuid "11de5937-f27e-4071-8f12-c5a79f1b5d6a")
 	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 167.64 101.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f17b2af6-e638-44a0-9660-8245211d8c39")
-		(property "Reference" "#PWR102"
-			(at 167.64 101.6 0)
+	(label "CN_AL_LS"
+		(at 261.62 93.98 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1c1a65c7-e48b-475b-a886-6131cd9b985d")
+	)
+	(label "nEN_A"
+		(at 50.8 193.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1c4d5c51-6fa3-4d8e-831c-67cff538b06e")
+	)
+	(label "CN_BL_LS"
+		(at 287.02 38.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2375b0ce-a55b-4f97-ba58-8e23b7cc09b2")
+	)
+	(label "CN_ACS_A"
+		(at 50.8 187.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2adb7acc-7611-496b-b89c-4cb36779aec0")
+	)
+	(label "CN_AL_LS"
+		(at 50.8 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "328abe12-2f7f-4f28-aa26-fb3640faecfe")
+	)
+	(label "CN_AR_LS"
+		(at 50.8 182.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3f04cc5c-8104-4145-91ac-a24feeb247f9")
+	)
+	(label "CN_BL_HS"
+		(at 297.18 93.98 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4257e334-19e8-498b-8879-b6fd6d3061ab")
+	)
+	(label "CN_BL_LS"
+		(at 294.64 93.98 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "428b820c-673c-425c-a6e5-bceeabfafeb6")
+	)
+	(label "CN_BR_LS"
+		(at 287.02 43.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "54bc77f7-0983-4b09-9c79-86e04e853980")
+	)
+	(label "nEN_B"
+		(at 205.74 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "64e7f9d4-51ca-4411-aab3-77cde909610a")
+	)
+	(label "CN_AR_HS"
+		(at 287.02 35.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6c52987e-44f5-4fff-ace9-f615da59bb94")
+	)
+	(label "CN_AR_HS"
+		(at 50.8 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7011fc2b-f669-4ae4-b5d1-b76973f09aae")
+	)
+	(label "CN_ACS_A"
+		(at 259.08 93.98 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "79b3f181-c2ed-468f-bcf9-08c04c98dee3")
+	)
+	(label "CN_AL_LS"
+		(at 287.02 27.94 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "83d9e91a-fe1d-4295-a7aa-77556c143438")
+	)
+	(label "CN_BR_HS"
+		(at 287.02 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "87c2ce7b-8aaf-4a87-a509-dcd00577df16")
+	)
+	(label "CN_BL_HS"
+		(at 287.02 40.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8a349304-c47a-45b2-9ad9-51b37cfd6e4e")
+	)
+	(label "CN_ACS_B"
+		(at 304.8 93.98 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "907d9be1-3fe2-4ef1-b0d5-218b93b7a3b9")
+	)
+	(label "CN_AL_HS"
+		(at 287.02 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "926e5118-c822-46db-95a6-cde5da3a0904")
+	)
+	(label "CN_BR_LS"
+		(at 299.72 93.98 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9ac0f3cf-214f-4178-acdb-baa0ead1b287")
+	)
+	(label "CN_AL_HS"
+		(at 264.16 93.98 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9e31da69-4c30-467d-8a39-5d755d0c1b9d")
+	)
+	(label "CN_ACS_A"
+		(at 287.02 25.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "aebc2b6b-9d2c-498c-be09-8371a9590cb9")
+	)
+	(label "CN_AR_LS"
+		(at 287.02 33.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b1f30e75-6a17-4e95-9c6b-d4f3c88582ae")
+	)
+	(label "CN_BL_LS"
+		(at 215.9 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf63abd9-de58-4da0-916a-053e925cf930")
+	)
+	(label "CN_BR_HS"
+		(at 215.9 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d4a86dd9-fb7e-461e-897b-baf77d1fe50b")
+	)
+	(label "CN_BR_LS"
+		(at 215.9 182.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e02cf208-9995-4b8b-96d3-1092c9a94d13")
+	)
+	(label "CN_AR_LS"
+		(at 266.7 93.98 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fd80bf41-4405-4e1a-b1be-d3a88954a70e")
+	)
+	(label "CN_ACS_B"
+		(at 215.9 187.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fddf01fd-3df0-43fa-b135-5e8c79430542")
+	)
+	(global_label "SYS_nTRIP"
+		(shape bidirectional)
+		(at 139.7 124.46 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c0b2c428-9725-466f-a213-76f5c0d25f96")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 139.7 124.46 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3182,20 +4237,45 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 167.64 98 0)
+	)
+	(symbol
+		(lib_id "Power_Protection:ESDA6V1-5SC6")
+		(at 264.16 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0931ba2d-582e-4ccf-9452-8f8f69ff07e8")
+		(property "Reference" "U101"
+			(at 255.27 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
-		(property "Footprint" ""
-			(at 167.64 101.6 0)
+		(property "Value" "ESDA6V1-5SC6"
+			(at 255.27 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+			(at 264.16 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3206,7 +4286,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 101.6 0)
+			(at 264.16 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3217,7 +4297,224 @@
 			)
 		)
 		(property "Description" ""
-			(at 167.64 101.6 0)
+			(at 264.16 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ST ESDA6V1-5SC6"
+			(at 264.16 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "f95a2982-0645-4c1e-93dc-cc544d119db7")
+		)
+		(pin "1"
+			(uuid "a26824d3-2f3d-475c-aaf8-994eb326de0c")
+		)
+		(pin "3"
+			(uuid "471075c9-5a0f-431d-afbb-0e0abd2e2353")
+		)
+		(pin "4"
+			(uuid "9885b093-d877-4e77-9339-a3129b2f840b")
+		)
+		(pin "5"
+			(uuid "df593d65-122f-4430-bca8-e365d16792df")
+		)
+		(pin "6"
+			(uuid "5c6bd51f-c0ce-427d-95b1-7de426428e08")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "U101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Power_Protection:ESDA6V1-5SC6")
+		(at 299.72 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "139ea6a0-31f2-42eb-b8a8-c7acd0d0b30b")
+		(property "Reference" "U102"
+			(at 290.83 99.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "ESDA6V1-5SC6"
+			(at 290.83 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+			(at 299.72 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 299.72 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ST ESDA6V1-5SC6"
+			(at 299.72 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "13e18ba6-3e6e-418c-9db0-bb21bf8be6c2")
+		)
+		(pin "1"
+			(uuid "d8dbd3b9-8e84-4901-b434-fb64d0c1bce4")
+		)
+		(pin "3"
+			(uuid "72677cb8-0861-45fc-9651-933d752d180f")
+		)
+		(pin "4"
+			(uuid "6a7f3728-f2bd-4910-8f9d-17596c32d980")
+		)
+		(pin "5"
+			(uuid "a7b67fc3-4d97-4ad5-b4d5-7141d6c4a67d")
+		)
+		(pin "6"
+			(uuid "133a1ca8-f081-430e-9b52-53fbd965b1d0")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "U102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 81.28 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "143c14b1-ea2c-4827-8114-9ca4fef64229")
+		(property "Reference" "C102"
+			(at 83.82 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "390uF 100V"
+			(at 83.82 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm"
+			(at 81.28 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 81.28 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Rubycon 100ZLH390MEFC16X25"
+			(at 81.28 55.88 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3227,13 +4524,192 @@
 			)
 		)
 		(pin "1"
-			(uuid "1c6f4837-d7aa-4545-92a9-79ab922c2b45")
+			(uuid "e73bd1ee-4f40-4413-b6af-7ae19c4d8ed0")
 		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR102") (unit 1))))
+		(pin "2"
+			(uuid "d2edfb95-2cc0-43b8-9329-4259e18006d9")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "C102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 205.74 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "152cd68c-be49-4f1c-b62a-49a0f71d7367")
+		(property "Reference" "TP111"
+			(at 207.01 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "nEN_B"
+			(at 205.74 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 205.74 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 205.74 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "da29fea5-9373-4dab-8d6e-5a33e9b5be1c")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "TP111")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 104.14 71.12 0)
+		(at 182.88 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1f5c07af-f846-44f6-9d43-1359d8ec09d5")
+		(property "Reference" "R142"
+			(at 185.42 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100K"
+			(at 185.42 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 182.88 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 182.88 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 182.88 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Yageo RC0805FR-07100KL"
+			(at 182.88 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "342296fd-db3e-4c45-8a32-b25f0a2f374f")
+		)
+		(pin "2"
+			(uuid "a116529b-afce-4216-9628-d57bfaf592c3")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "R142")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 142.24 71.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3243,7 +4719,7 @@
 		(dnp no)
 		(uuid "20945b2c-8076-49c7-9788-00065637a4cf")
 		(property "Reference" "R141"
-			(at 106.68 69.85 0)
+			(at 144.78 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3254,7 +4730,7 @@
 			)
 		)
 		(property "Value" "10K 1W"
-			(at 106.68 72.39 0)
+			(at 144.78 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3265,7 +4741,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
-			(at 104.14 71.12 0)
+			(at 142.24 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3276,7 +4752,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 104.14 71.12 0)
+			(at 142.24 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3287,7 +4763,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 104.14 71.12 0)
+			(at 142.24 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3297,7 +4773,7 @@
 			)
 		)
 		(property "MPN" "Vishay CRCW251210K0FKEG"
-			(at 104.14 71.12 0)
+			(at 142.24 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3313,21 +4789,39 @@
 		(pin "2"
 			(uuid "c05ead4c-f916-4d41-ba1e-c4582ea04fca")
 		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "R141") (unit 1))))
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "R141")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 264.16 109.22 0)
+		(lib_id "Connector:TestPoint")
+		(at 190.5 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom no)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9b531461-3458-4319-8b84-8a7c111bd70b")
-		(property "Reference" "#PWR103"
-			(at 264.16 109.22 0)
+		(uuid "3b31bd46-7787-4445-b300-83990aad58d6")
+		(property "Reference" "TP110"
+			(at 191.77 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "nEN_A"
+			(at 190.5 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3335,20 +4829,11 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "GND"
-			(at 264.16 112.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 264.16 109.22 0)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 190.5 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3359,7 +4844,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 264.16 109.22 0)
+			(at 190.5 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3370,7 +4855,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 264.16 109.22 0)
+			(at 190.5 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3380,9 +4865,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "7b7b4137-3182-4748-9aa4-4faeacae48b3")
+			(uuid "538e0f32-d3ee-43a9-9c9b-71cf729a9143")
 		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR103") (unit 1))))
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "TP110")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x10")
@@ -3488,313 +4980,14 @@
 		(pin "10"
 			(uuid "ed747279-fa9e-4235-ba63-bb34fe195191")
 		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "J103") (unit 1))))
-	)
-	(symbol
-		(lib_id "Device:D_Zener")
-		(at 45.72 55.88 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a4625a90-a01f-4eb4-8f66-5c814464e58e")
-		(property "Reference" "D102"
-			(at 48.26 54.61 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "SMCJ64A"
-			(at 48.26 57.15 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMC"
-			(at 45.72 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "J103")
+					(unit 1)
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 45.72 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 45.72 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SMCJ64A (TVS, VWM 64V)"
-			(at 45.72 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "172229af-bd00-414c-8f0e-d6e0f11b96cb")
-		)
-		(pin "2"
-			(uuid "5464f02f-5cfa-472c-8e92-d66977a0def5")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "D102") (unit 1))))
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 104.14 74.93 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9c2f66fa-0949-41d8-9133-bf0a48124741")
-		(property "Reference" "#PWR104"
-			(at 104.14 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 104.14 78.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 104.14 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 104.14 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 104.14 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bdbefae6-0506-4a6d-82fd-fafb878fe308")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR104") (unit 1))))
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 142.24 110.49 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9c511760-3cb2-4e99-8cfa-cf7041e153be")
-		(property "Reference" "#PWR105"
-			(at 142.24 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 142.24 114.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 142.24 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 142.24 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 142.24 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "42065608-b156-48e5-8e6b-0761ea366fe5")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR105") (unit 1))))
-	)
-	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 60.96 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c43c8dda-6474-41b3-91a1-5adcbb257407")
-		(property "Reference" "C101"
-			(at 63.5 54.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "470uF 100V"
-			(at 63.5 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_18x22"
-			(at 60.96 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 60.96 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 60.96 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Vishay MAL215099913E3"
-			(at 60.96 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "379de68a-070e-4820-99a5-4a691816d643")
-		)
-		(pin "2"
-			(uuid "c6f68918-c0e8-4086-ae2c-810037f96794")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "C101") (unit 1))))
 	)
 	(symbol
 		(lib_id "power:+48V")
@@ -3863,43 +5056,49 @@
 		(pin "1"
 			(uuid "6d7a38b1-d179-4575-a1a5-ab132cf7f30e")
 		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR106") (unit 1))))
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "#PWR106")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 104.14 60.96 0)
+		(lib_id "power:GND")
+		(at 45.72 73.66 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "85c18c1c-fdb3-47db-a619-06406440f513")
-		(property "Reference" "R140"
-			(at 106.68 59.69 0)
+		(uuid "79ae5dec-063c-475d-affe-458486c86e16")
+		(property "Reference" "#PWR112"
+			(at 45.72 80.01 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "10K 1W"
-			(at 106.68 62.23 0)
+		(property "Value" "GND"
+			(at 45.72 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
-			(at 104.14 60.96 0)
+		(property "Footprint" ""
+			(at 45.72 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3910,7 +5109,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 104.14 60.96 0)
+			(at 45.72 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3921,7 +5120,84 @@
 			)
 		)
 		(property "Description" ""
-			(at 104.14 60.96 0)
+			(at 45.72 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2847171a-cf19-4673-ba57-0a8398f3ba2b")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "#PWR112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 142.24 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "85c18c1c-fdb3-47db-a619-06406440f513")
+		(property "Reference" "R140"
+			(at 144.78 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10K 1W"
+			(at 144.78 62.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+			(at 142.24 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3931,7 +5207,7 @@
 			)
 		)
 		(property "MPN" "Vishay CRCW251210K0FKEG"
-			(at 104.14 60.96 0)
+			(at 142.24 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3947,347 +5223,18 @@
 		(pin "2"
 			(uuid "9d7d93e0-c6a2-4dbc-a658-e088cdeb5f8d")
 		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "R140") (unit 1))))
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "R140")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 152.4 120.65 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f2d3f5ff-51ab-4cea-b78a-5fa6f31b11c5")
-		(property "Reference" "C141"
-			(at 154.94 119.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100n 50V (delay)"
-			(at 154.94 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 152.4 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Murata GRM21BR71H104KA01L"
-			(at 152.4 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1886d705-e21c-4ddc-89ee-559b26ddb3ee")
-		)
-		(pin "2"
-			(uuid "8111c435-0d78-4b86-bd7b-15fe7055b526")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "C141") (unit 1))))
-	)
-	(symbol
-		(lib_id "Power_Protection:ESDA6V1-5SC6")
-		(at 299.72 101.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "139ea6a0-31f2-42eb-b8a8-c7acd0d0b30b")
-		(property "Reference" "U102"
-			(at 290.83 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "ESDA6V1-5SC6"
-			(at 290.83 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
-			(at 299.72 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 299.72 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 299.72 101.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "ST ESDA6V1-5SC6"
-			(at 299.72 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "13e18ba6-3e6e-418c-9db0-bb21bf8be6c2")
-		)
-		(pin "1"
-			(uuid "d8dbd3b9-8e84-4901-b434-fb64d0c1bce4")
-		)
-		(pin "3"
-			(uuid "72677cb8-0861-45fc-9651-933d752d180f")
-		)
-		(pin "4"
-			(uuid "6a7f3728-f2bd-4910-8f9d-17596c32d980")
-		)
-		(pin "5"
-			(uuid "a7b67fc3-4d97-4ad5-b4d5-7141d6c4a67d")
-		)
-		(pin "6"
-			(uuid "133a1ca8-f081-430e-9b52-53fbd965b1d0")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "U102") (unit 1))))
-	)
-	(symbol
-		(lib_id "Diode:BAT54C")
-		(at 198.12 109.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f30a1488-b66b-4813-b508-08aa84386fa8")
-		(property "Reference" "D114"
-			(at 193.04 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "BAT54C"
-			(at 193.04 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 198.12 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 198.12 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 198.12 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Nexperia BAT54C,215"
-			(at 198.12 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "96c22d5a-a2a7-4ac0-bbae-6579280cb3d1")
-		)
-		(pin "2"
-			(uuid "45749b77-d077-4e75-9433-6aef98296deb")
-		)
-		(pin "3"
-			(uuid "f13fa575-d589-4ef0-bdc0-044dedab3f18")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "D114") (unit 1))))
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 182.88 102.87 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9a87f401-5f46-4dec-8089-8a00eb6222cd")
-		(property "Reference" "#PWR107"
-			(at 182.88 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 182.88 99.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 182.88 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 182.88 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "09eb9dcf-6a27-4676-b122-d46ebd685f5e")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR107") (unit 1))))
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 142.24 106.68 0)
+		(at 142.24 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4297,7 +5244,7 @@
 		(dnp no)
 		(uuid "8bd4ee9c-27ea-40b6-981c-38c2f71a2800")
 		(property "Reference" "C142"
-			(at 144.78 105.41 0)
+			(at 144.78 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4308,18 +5255,18 @@
 			)
 		)
 		(property "Value" "0.1u 50V"
-			(at 144.78 107.95 0)
+			(at 139.708 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 142.24 106.68 0)
+			(at 142.24 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4330,7 +5277,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 106.68 0)
+			(at 142.24 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4341,7 +5288,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 142.24 106.68 0)
+			(at 142.24 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4351,7 +5298,7 @@
 			)
 		)
 		(property "MPN" "Murata GRM21BR71H104KA01L"
-			(at 142.24 106.68 0)
+			(at 142.24 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4367,413 +5314,18 @@
 		(pin "2"
 			(uuid "74fe2164-c3cc-4432-b231-94162a4546b9")
 		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "C142") (unit 1))))
-	)
-	(symbol
-		(lib_id "Power_Protection:ESDA6V1-5SC6")
-		(at 264.16 101.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0931ba2d-582e-4ccf-9452-8f8f69ff07e8")
-		(property "Reference" "U101"
-			(at 255.27 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "ESDA6V1-5SC6"
-			(at 255.27 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
-			(at 264.16 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "C142")
+					(unit 1)
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 264.16 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 264.16 101.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "ST ESDA6V1-5SC6"
-			(at 264.16 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "f95a2982-0645-4c1e-93dc-cc544d119db7")
-		)
-		(pin "1"
-			(uuid "a26824d3-2f3d-475c-aaf8-994eb326de0c")
-		)
-		(pin "3"
-			(uuid "471075c9-5a0f-431d-afbb-0e0abd2e2353")
-		)
-		(pin "4"
-			(uuid "9885b093-d877-4e77-9339-a3129b2f840b")
-		)
-		(pin "5"
-			(uuid "df593d65-122f-4430-bca8-e365d16792df")
-		)
-		(pin "6"
-			(uuid "5c6bd51f-c0ce-427d-95b1-7de426428e08")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "U101") (unit 1))))
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 167.64 121.92 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ea51b713-5d5f-41b9-b4a8-e9577916a6e6")
-		(property "Reference" "#PWR108"
-			(at 167.64 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 167.64 125.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 167.64 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 167.64 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 167.64 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8d6a3c76-e64d-4437-8111-4aa2b21cf2a3")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR108") (unit 1))))
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 182.88 106.68 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1f5c07af-f846-44f6-9d43-1359d8ec09d5")
-		(property "Reference" "R142"
-			(at 185.42 105.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100K"
-			(at 185.42 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 182.88 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 182.88 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 182.88 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Yageo RC0805FR-07100KL"
-			(at 182.88 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "342296fd-db3e-4c45-8a32-b25f0a2f374f")
-		)
-		(pin "2"
-			(uuid "a116529b-afce-4216-9628-d57bfaf592c3")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "R142") (unit 1))))
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 152.4 124.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9c094b34-1535-4a1b-a796-e98f4de93cf9")
-		(property "Reference" "#PWR109"
-			(at 152.4 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 152.4 128.26 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 152.4 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 124.46 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "450bfdd9-ca29-4c5c-a741-13084663ebe9")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR109") (unit 1))))
-	)
-	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 76.2 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "143c14b1-ea2c-4827-8114-9ca4fef64229")
-		(property "Reference" "C102"
-			(at 78.74 54.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "470uF 100V"
-			(at 78.74 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_18x22"
-			(at 76.2 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 76.2 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 76.2 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Vishay MAL215099913E3"
-			(at 76.2 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e73bd1ee-4f40-4413-b6af-7ae19c4d8ed0")
-		)
-		(pin "2"
-			(uuid "d2edfb95-2cc0-43b8-9329-4259e18006d9")
-		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "C102") (unit 1))))
 	)
 	(symbol
 		(lib_id "Power_Supervisor:TPS3808DBV")
-		(at 167.64 114.3 0)
+		(at 167.64 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4783,7 +5335,7 @@
 		(dnp no)
 		(uuid "97e699af-37c7-41e3-be63-6d784dea5b14")
 		(property "Reference" "U109"
-			(at 171.45 125.73 0)
+			(at 171.45 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4794,7 +5346,7 @@
 			)
 		)
 		(property "Value" "TPS3808G33"
-			(at 171.45 128.27 0)
+			(at 171.45 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4805,7 +5357,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
-			(at 167.64 114.3 0)
+			(at 167.64 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4816,7 +5368,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 114.3 0)
+			(at 167.64 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4827,7 +5379,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 167.64 114.3 0)
+			(at 167.64 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4837,7 +5389,7 @@
 			)
 		)
 		(property "MPN" "TI TPS3808G33DBVR"
-			(at 167.64 114.3 0)
+			(at 167.64 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4865,11 +5417,18 @@
 		(pin "6"
 			(uuid "eb4f9774-1fbf-4944-a9ff-cac4de3594e2")
 		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "U109") (unit 1))))
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "U109")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
-		(lib_id "power:+48V")
-		(at 104.14 57.15 0)
+		(lib_id "power:+3V3")
+		(at 182.88 113.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4877,9 +5436,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f0594db0-c14f-4b29-8d8b-70bef53dc0bc")
-		(property "Reference" "#PWR110"
-			(at 104.14 57.15 0)
+		(uuid "9a87f401-5f46-4dec-8089-8a00eb6222cd")
+		(property "Reference" "#PWR107"
+			(at 182.88 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4889,8 +5448,8 @@
 				)
 			)
 		)
-		(property "Value" "+48V"
-			(at 104.14 53.55 0)
+		(property "Value" "+3V3"
+			(at 182.88 109.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4900,7 +5459,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 104.14 57.15 0)
+			(at 182.88 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4911,7 +5470,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 104.14 57.15 0)
+			(at 182.88 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4922,7 +5481,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 104.14 57.15 0)
+			(at 182.88 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4932,9 +5491,503 @@
 			)
 		)
 		(pin "1"
-			(uuid "adaf864d-cef0-45b6-a9d0-6646928dc7ed")
+			(uuid "09eb9dcf-6a27-4676-b122-d46ebd685f5e")
 		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR110") (unit 1))))
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "#PWR107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 264.16 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9b531461-3458-4319-8b84-8a7c111bd70b")
+		(property "Reference" "#PWR103"
+			(at 264.16 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 264.16 112.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 264.16 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 264.16 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7b7b4137-3182-4748-9aa4-4faeacae48b3")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "#PWR103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 152.4 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9c094b34-1535-4a1b-a796-e98f4de93cf9")
+		(property "Reference" "#PWR109"
+			(at 152.4 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.4 138.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "450bfdd9-ca29-4c5c-a741-13084663ebe9")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "#PWR109")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 142.24 74.93 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9c2f66fa-0949-41d8-9133-bf0a48124741")
+		(property "Reference" "#PWR104"
+			(at 142.24 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 142.24 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bdbefae6-0506-4a6d-82fd-fafb878fe308")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "#PWR104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 142.24 120.65 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9c511760-3cb2-4e99-8cfa-cf7041e153be")
+		(property "Reference" "#PWR105"
+			(at 142.24 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 142.24 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "42065608-b156-48e5-8e6b-0761ea366fe5")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "#PWR105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Zener")
+		(at 45.72 55.88 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a4625a90-a01f-4eb4-8f66-5c814464e58e")
+		(property "Reference" "D102"
+			(at 48.26 54.61 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SMDJ60A"
+			(at 48.26 57.15 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMC"
+			(at 45.72 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 45.72 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Littelfuse SMDJ60A"
+			(at 45.72 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "172229af-bd00-414c-8f0e-d6e0f11b96cb")
+		)
+		(pin "2"
+			(uuid "5464f02f-5cfa-472c-8e92-d66977a0def5")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "D102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 101.6 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ab26deb9-70f9-4e89-90dc-21d6cdd9e9e5")
+		(property "Reference" "C154"
+			(at 104.14 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "390uF 100V"
+			(at 104.14 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm"
+			(at 101.6 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.6 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Rubycon 100ZLH390MEFC16X25"
+			(at 101.6 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ddc612b3-1c38-4b69-bd30-8c0dc297b931")
+		)
+		(pin "2"
+			(uuid "8e73e1d8-d57e-4535-8d6b-ff637f0dcc95")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "C154")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5003,70 +6056,1127 @@
 		(pin "1"
 			(uuid "ad3829e6-f3cd-4072-b1c7-e024cb2c96e2")
 		)
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR111") (unit 1))))
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "#PWR111")
+					(unit 1)
+				)
+			)
+		)
 	)
-	(symbol (lib_id "power:GND") (at 45.72 73.66 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "79ae5dec-063c-475d-affe-458486c86e16")
-		(property "Reference" "#PWR112" (at 45.72 80.01 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "GND" (at 45.72 77.47 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "" (at 45.72 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "" (at 45.72 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "2847171a-cf19-4673-ba57-0a8398f3ba2b"))
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR112") (unit 1))))
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 60.96 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c43c8dda-6474-41b3-91a1-5adcbb257407")
+		(property "Reference" "C101"
+			(at 63.5 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "390uF 100V"
+			(at 63.5 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm"
+			(at 60.96 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 60.96 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Rubycon 100ZLH390MEFC16X25"
+			(at 60.96 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "379de68a-070e-4820-99a5-4a691816d643")
+		)
+		(pin "2"
+			(uuid "c6f68918-c0e8-4086-ae2c-810037f96794")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "C101")
+					(unit 1)
+				)
+			)
+		)
 	)
-	(sheet (at 63.5 160.02) (size 101.6 40.64) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000))
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 121.92 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cfbdb0c9-ecd9-44c8-8571-797290074452")
+		(property "Reference" "C155"
+			(at 124.46 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "390uF 100V"
+			(at 124.46 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm"
+			(at 121.92 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 121.92 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Rubycon 100ZLH390MEFC16X25"
+			(at 121.92 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "304953df-bbf0-4957-a3ff-53393c80b081")
+		)
+		(pin "2"
+			(uuid "acc17773-f038-4bf6-8a98-12955ce3e1f4")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "C155")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 167.64 132.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea51b713-5d5f-41b9-b4a8-e9577916a6e6")
+		(property "Reference" "#PWR108"
+			(at 167.64 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 167.64 135.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 167.64 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 167.64 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8d6a3c76-e64d-4437-8111-4aa2b21cf2a3")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "#PWR108")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 167.64 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f17b2af6-e638-44a0-9660-8245211d8c39")
+		(property "Reference" "#PWR102"
+			(at 167.64 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 167.64 108.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 167.64 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 167.64 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1c6f4837-d7aa-4545-92a9-79ab922c2b45")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "#PWR102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 152.4 130.81 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f2d3f5ff-51ab-4cea-b78a-5fa6f31b11c5")
+		(property "Reference" "C141"
+			(at 154.94 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n 50V (delay)"
+			(at 149.868 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 152.4 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Murata GRM21BR71H104KA01L"
+			(at 152.4 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1886d705-e21c-4ddc-89ee-559b26ddb3ee")
+		)
+		(pin "2"
+			(uuid "8111c435-0d78-4b86-bd7b-15fe7055b526")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "C141")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:BAT54C")
+		(at 198.12 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f30a1488-b66b-4813-b508-08aa84386fa8")
+		(property "Reference" "D114"
+			(at 193.04 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BAT54C"
+			(at 193.04 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 198.12 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 198.12 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 198.12 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Nexperia BAT54C,215"
+			(at 198.12 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "96c22d5a-a2a7-4ac0-bbae-6579280cb3d1")
+		)
+		(pin "2"
+			(uuid "45749b77-d077-4e75-9433-6aef98296deb")
+		)
+		(pin "3"
+			(uuid "f13fa575-d589-4ef0-bdc0-044dedab3f18")
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(reference "D114")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet
+		(at 63.5 160.02)
+		(size 101.6 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
 		(uuid "4dda389c-e094-4eea-a1c7-f9d34aa9edac")
-		(property "Sheetname" "Rotor_Phase_A" (at 63.5 159.32 0) (effects (font (size 2 2) bold) (justify left bottom)))
-		(property "Sheetfile" "rotor_phase_a.kicad_sch" (at 63.5 201.26 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(pin "CN_AL_HS" input (at 63.5 167.64 180) (uuid "edeb4157-8592-4cb0-b81a-385ee2186944") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "CN_AL_LS" input (at 63.5 172.72 180) (uuid "218a7015-bc28-4195-8802-17cf8b29af1a") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "CN_AR_HS" input (at 63.5 177.8 180) (uuid "22611bb8-4a2f-4334-bb05-b32971a35786") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "CN_AR_LS" input (at 63.5 182.88 180) (uuid "5a59ffc8-6bdd-4be9-90f5-1fc86a297bbe") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "CN_ACS_A" output (at 63.5 187.96 180) (uuid "1f92a5bf-6378-4523-a790-57d6a1d44634") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "nEN_A" bidirectional (at 63.5 193.04 180) (uuid "d23cdc17-4d46-4fc3-bc69-817bf6b18440") (effects (font (size 1.27 1.27)) (justify left)))
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (page "6"))))
+		(property "Sheetname" "Rotor_Phase_A"
+			(at 63.5 159.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2 2)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rotor_phase_a.kicad_sch"
+			(at 63.5 201.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "CN_AL_HS" input
+			(at 63.5 167.64 180)
+			(uuid "edeb4157-8592-4cb0-b81a-385ee2186944")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CN_AL_LS" input
+			(at 63.5 172.72 180)
+			(uuid "218a7015-bc28-4195-8802-17cf8b29af1a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CN_AR_HS" input
+			(at 63.5 177.8 180)
+			(uuid "22611bb8-4a2f-4334-bb05-b32971a35786")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CN_AR_LS" input
+			(at 63.5 182.88 180)
+			(uuid "5a59ffc8-6bdd-4be9-90f5-1fc86a297bbe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CN_ACS_A" output
+			(at 63.5 187.96 180)
+			(uuid "1f92a5bf-6378-4523-a790-57d6a1d44634")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "nEN_A" bidirectional
+			(at 63.5 193.04 180)
+			(uuid "d23cdc17-4d46-4fc3-bc69-817bf6b18440")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(page "6")
+				)
+			)
+		)
 	)
-	(wire (pts (xy 50.8 167.64) (xy 63.5 167.64)) (stroke (width 0) (type default)) (uuid "d04f392a-1088-45ae-b82d-23215f27cae2"))
-	(label "CN_AL_HS" (at 50.8 167.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0c841627-e836-4224-a13a-8069e3055a73"))
-	(wire (pts (xy 50.8 172.72) (xy 63.5 172.72)) (stroke (width 0) (type default)) (uuid "96313fb6-4865-4829-9f60-80664432fa4f"))
-	(label "CN_AL_LS" (at 50.8 172.72 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "328abe12-2f7f-4f28-aa26-fb3640faecfe"))
-	(wire (pts (xy 50.8 177.8) (xy 63.5 177.8)) (stroke (width 0) (type default)) (uuid "56421687-ef64-4976-9010-d55f9716a523"))
-	(label "CN_AR_HS" (at 50.8 177.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7011fc2b-f669-4ae4-b5d1-b76973f09aae"))
-	(wire (pts (xy 50.8 182.88) (xy 63.5 182.88)) (stroke (width 0) (type default)) (uuid "7fbd6603-97e2-4499-839e-8c6d80617600"))
-	(label "CN_AR_LS" (at 50.8 182.88 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3f04cc5c-8104-4145-91ac-a24feeb247f9"))
-	(wire (pts (xy 50.8 187.96) (xy 63.5 187.96)) (stroke (width 0) (type default)) (uuid "c8d42472-b282-4426-b262-a2a9752cbebe"))
-	(label "CN_ACS_A" (at 50.8 187.96 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2adb7acc-7611-496b-b89c-4cb36779aec0"))
-	(wire (pts (xy 50.8 193.04) (xy 63.5 193.04)) (stroke (width 0) (type default)) (uuid "90b87696-a6ec-484d-9c6f-27b9e940d095"))
-	(label "nEN_A" (at 50.8 193.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1c4d5c51-6fa3-4d8e-831c-67cff538b06e"))
-	(text "Rotor_Phase_A: U103/U104, Q103-Q106, U107, input filters A, J104, debug J106-J109" (at 63.5 207.01 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "883ac10c-b5dd-49bc-916e-cd1810037be8"))
-	(sheet (at 228.6 160.02) (size 101.6 40.64) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000))
+	(sheet
+		(at 228.6 160.02)
+		(size 101.6 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
 		(uuid "4efc0c88-7e68-459f-9b52-aa0bb1ca4e5b")
-		(property "Sheetname" "Rotor_Phase_B" (at 228.6 159.32 0) (effects (font (size 2 2) bold) (justify left bottom)))
-		(property "Sheetfile" "rotor_phase_b.kicad_sch" (at 228.6 201.26 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(pin "CN_BL_HS" input (at 228.6 167.64 180) (uuid "360be7bf-de16-4951-8fb3-fc221be101e7") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "CN_BL_LS" input (at 228.6 172.72 180) (uuid "1150afe8-c09a-4019-b7ce-52e254c91e2a") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "CN_BR_HS" input (at 228.6 177.8 180) (uuid "a57044f4-9ff0-4788-bd0d-fe243a23c4b0") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "CN_BR_LS" input (at 228.6 182.88 180) (uuid "1a1785ef-2eb1-4158-a062-a9912a12ba78") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "CN_ACS_B" output (at 228.6 187.96 180) (uuid "ed900fba-5a9d-4a13-9c43-c00cfe870233") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "nEN_B" bidirectional (at 228.6 193.04 180) (uuid "bf1d73a8-5bc4-4126-822a-e495195b2555") (effects (font (size 1.27 1.27)) (justify left)))
-		(instances (project "RotorStator_V3.4" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (page "7"))))
+		(property "Sheetname" "Rotor_Phase_B"
+			(at 228.6 159.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2 2)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rotor_phase_b.kicad_sch"
+			(at 228.6 201.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "CN_BL_HS" input
+			(at 228.6 167.64 180)
+			(uuid "360be7bf-de16-4951-8fb3-fc221be101e7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CN_BL_LS" input
+			(at 228.6 172.72 180)
+			(uuid "1150afe8-c09a-4019-b7ce-52e254c91e2a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CN_BR_HS" input
+			(at 228.6 177.8 180)
+			(uuid "a57044f4-9ff0-4788-bd0d-fe243a23c4b0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CN_BR_LS" input
+			(at 228.6 182.88 180)
+			(uuid "1a1785ef-2eb1-4158-a062-a9912a12ba78")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CN_ACS_B" output
+			(at 228.6 187.96 180)
+			(uuid "ed900fba-5a9d-4a13-9c43-c00cfe870233")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "nEN_B" bidirectional
+			(at 228.6 193.04 180)
+			(uuid "bf1d73a8-5bc4-4126-822a-e495195b2555")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "RotorStator_V3.5"
+				(path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25"
+					(page "7")
+				)
+			)
+		)
 	)
-	(wire (pts (xy 215.9 167.64) (xy 228.6 167.64)) (stroke (width 0) (type default)) (uuid "52765d84-5830-4f73-bf92-bd9e2718fb92"))
-	(label "CN_BL_HS" (at 215.9 167.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "019136b2-b0b7-4dba-b531-08bcb17a5fd0"))
-	(wire (pts (xy 215.9 172.72) (xy 228.6 172.72)) (stroke (width 0) (type default)) (uuid "436baeb6-24da-4211-89c7-b224c53663c9"))
-	(label "CN_BL_LS" (at 215.9 172.72 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bf63abd9-de58-4da0-916a-053e925cf930"))
-	(wire (pts (xy 215.9 177.8) (xy 228.6 177.8)) (stroke (width 0) (type default)) (uuid "0b32d461-5561-4635-823f-daef335eab33"))
-	(label "CN_BR_HS" (at 215.9 177.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d4a86dd9-fb7e-461e-897b-baf77d1fe50b"))
-	(wire (pts (xy 215.9 182.88) (xy 228.6 182.88)) (stroke (width 0) (type default)) (uuid "106eab6d-358a-46ea-9f8b-491b0dafab6d"))
-	(label "CN_BR_LS" (at 215.9 182.88 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e02cf208-9995-4b8b-96d3-1092c9a94d13"))
-	(wire (pts (xy 215.9 187.96) (xy 228.6 187.96)) (stroke (width 0) (type default)) (uuid "cfe4860b-1a0f-4edb-9e96-daaa89564d8c"))
-	(label "CN_ACS_B" (at 215.9 187.96 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fddf01fd-3df0-43fa-b135-5e8c79430542"))
-	(wire (pts (xy 215.9 193.04) (xy 228.6 193.04)) (stroke (width 0) (type default)) (uuid "d3c6a2cb-deb0-4855-96fc-baefa6db3734"))
-	(label "nEN_B" (at 215.9 193.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0987d62a-50e9-4749-b7f1-591c8e908666"))
-	(text "Rotor_Phase_B: U105/U106, Q107-Q110, U108, input filters B, J105, debug J110-J113" (at 228.6 207.01 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "ce539dff-848f-44ad-9ff1-ce58baf1b00d"))
-	(text "Rotor set = one V3.3 power board minus the common input (battery, reverse FETs, 12V/3V3 input J2 are on the top sheet). Rotor references = V3.3 + 100." (at 25.4 215.9 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "bb4a952c-8e99-44ab-8681-0b046ce36d64"))
-	(text "J103 = Rotor ESP cable (JST XH 10P, same pinout as V3.3 J3). U109 delay: Rotor drivers wait for 3V3 (shared J2) like V3.3." (at 25.4 220.98 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "b9fb8685-12f4-498e-82ca-fa393860d4b6"))
-	(sheet_instances (path "/" (page "1")))
+	(rectangle
+		(start 38.1 42.628)
+		(end 209.4865 90.932)
+		(stroke
+			(width 0.3)
+			(type dash)
+			(color 0 72 194 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "0cbe6494-2a48-4451-851a-c1bbb801030c")
+	)
+	(text "48V 벌크 캡·TVS·방전 저항 (Bulk caps / TVS / bleeder)"
+		(exclude_from_sim no)
+		(at 38.6 42.028 0)
+		(effects
+			(font
+				(face "Malgun Gothic")
+				(size 2 2)
+				(bold yes)
+				(color 0 72 194 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "5b9d7a3d-b473-4657-8dc7-1fa1c8f78f29")
+	)
+	(rectangle
+		(start 99.06 99.568)
+		(end 234.53 150.02)
+		(stroke
+			(width 0.3)
+			(type dash)
+			(color 0 72 194 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "48cf2e34-14be-4400-802a-e6fe8fc0e239")
+	)
+	(text "켤 때 지연·보호 차단 (Delayed enable, SYS_nTRIP)"
+		(exclude_from_sim no)
+		(at 99.56 98.968 0)
+		(effects
+			(font
+				(face "Malgun Gothic")
+				(size 2 2)
+				(bold yes)
+				(color 0 72 194 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "bb8e9ec2-f2fd-4f1f-8641-ca66c1039647")
+	)
+	(rectangle
+		(start 275.844 17.018)
+		(end 310.6737 56.642)
+		(stroke
+			(width 0.3)
+			(type dash)
+			(color 0 72 194 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "23e4fb03-777d-467e-8c05-bfeb492c612e")
+	)
+	(text "ESP 커넥터 (ESP cable)"
+		(exclude_from_sim no)
+		(at 276.344 16.418 0)
+		(effects
+			(font
+				(face "Malgun Gothic")
+				(size 2 2)
+				(bold yes)
+				(color 0 72 194 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "c17131ae-3c4a-46b5-a118-5c2b29748614")
+	)
+	(rectangle
+		(start 239.776 82.804)
+		(end 307.34 116.122)
+		(stroke
+			(width 0.3)
+			(type dash)
+			(color 0 72 194 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "329e69a4-3e59-4dcc-a102-d2d36e8d82a3")
+	)
+	(text "ESD 보호 (ESD)"
+		(exclude_from_sim no)
+		(at 240.276 82.204 0)
+		(effects
+			(font
+				(face "Malgun Gothic")
+				(size 2 2)
+				(bold yes)
+				(color 0 72 194 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "c078aa6b-e8b4-4ad3-b324-6e11b8a6a6d5")
+	)
+	(rectangle
+		(start 320.04 35.56)
+		(end 414.02 110.49)
+		(stroke
+			(width 0.3)
+			(type dash)
+			(color 0 72 194 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "3f5cddcd-0dff-4a36-8773-deb2fa5fe195")
+	)
+	(text "브리지 꺼짐 LED (Bridge disabled LEDs)"
+		(exclude_from_sim no)
+		(at 320.54 34.96 0)
+		(effects
+			(font
+				(face "Malgun Gothic")
+				(size 2 2)
+				(bold yes)
+				(color 0 72 194 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "35f3b25c-5014-44b3-ad5f-81058ae03889")
+	)
+	(wire
+		(pts
+			(xy 342.9 43.18) (xy 342.9 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "053d3ebc-cc9a-4773-b0be-09a762ba301e")
+	)
+	(wire
+		(pts
+			(xy 342.9 55.88) (xy 342.9 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63c17166-ce61-46b5-8ecc-2229ecb249fa")
+	)
+	(wire
+		(pts
+			(xy 342.9 64.77) (xy 342.9 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1b26ca0-8b82-4c8c-a983-553ec6a2db82")
+	)
+	(wire
+		(pts
+			(xy 342.9 74.93) (xy 342.9 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35781632-b54f-49d2-a499-3fdad6600a88")
+	)
+	(wire
+		(pts
+			(xy 335.28 50.8) (xy 330.2 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6cc8b63a-4c8a-4e4b-840b-24c66f68ae89")
+	)
+	(label "nEN_A"
+		(at 330.2 50.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b6255fd8-bff7-4a33-a2b1-d35624ca0d2a")
+	)
+	(wire
+		(pts
+			(xy 378.46 43.18) (xy 378.46 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6bea431-53a3-4091-8d76-c9166cbbf6c4")
+	)
+	(wire
+		(pts
+			(xy 378.46 55.88) (xy 378.46 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d2daac0-4738-43e9-b65e-fcdc72b7b762")
+	)
+	(wire
+		(pts
+			(xy 378.46 64.77) (xy 378.46 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "893f132d-4025-4cdc-8e20-44122a72d53a")
+	)
+	(wire
+		(pts
+			(xy 378.46 74.93) (xy 378.46 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a5fb0523-cc38-4d64-85d0-93799f5c56db")
+	)
+	(wire
+		(pts
+			(xy 370.84 50.8) (xy 365.76 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7c3c856-5c2f-4cea-b01c-c552760f7e99")
+	)
+	(label "nEN_B"
+		(at 365.76 50.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e4d90743-adfe-44ff-8c34-076ca03cbf0d")
+	)
+	(text "Lit = that bridge is held off: ACS over-current FAULT, power-up delay (U9 0.57 s), or SYS_nTRIP."
+		(exclude_from_sim no)
+		(at 322.58 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b1f39251-a360-40b7-93d5-0aad87988050")
+	)
+	(text "Compare with the root SYS_nTRIP LED: trip LED off + this LED on = over-current. BSS84 keeps the nEN node load-free."
+		(exclude_from_sim no)
+		(at 322.58 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bb759539-bc8b-4626-ab06-aba5c3223708")
+	)
+	(symbol (lib_id "Transistor_FET:Q_PMOS_GSD") (at 340.36 50.8 0) (mirror x) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f0bb60e2-3ff4-4edc-9015-0394ce72d157")
+		(property "Reference" "Q113" (at 345.44 49.53 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "BSS84" (at 345.44 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 340.36 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 340.36 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "Diodes BSS84-7-F" (at 340.36 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Note" "LED driver: nEN_A low -> LED on" (at 340.36 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "3c772dc8-9df0-4b3f-abfe-3838d5e94c00"))
+		(pin "2" (uuid "756886ad-4cac-427c-94c8-bcc8b50bdf77"))
+		(pin "3" (uuid "fc7f096b-7f01-418f-a872-e655310270fb"))
+		(instances (project "RotorStator_V3.5" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "Q113") (unit 1))))
+	)
+	(symbol (lib_id "power:+3V3") (at 342.9 43.18 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "58b6cec0-5974-44b6-be0d-e0e63d265fd7")
+		(property "Reference" "#PWR1329" (at 342.9 36.83 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 342.9 39.37 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 342.9 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 342.9 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "684ed48a-2368-4c2e-a1d0-c0322b57d03e"))
+		(instances (project "RotorStator_V3.5" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR1329") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 342.9 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dbcf2782-477a-4278-9960-936202c87fe8")
+		(property "Reference" "R155" (at 345.44 59.69 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "1K" (at 345.44 62.23 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 342.9 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 342.9 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "Yageo RC0603FR-071KL" (at 342.9 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "b165b5f9-2d61-4a00-b21c-bdee6dbe1f5c"))
+		(pin "2" (uuid "04dacba0-550f-49d3-9033-ca61ea7ad59e"))
+		(instances (project "RotorStator_V3.5" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "R155") (unit 1))))
+	)
+	(symbol (lib_id "Device:LED") (at 342.9 71.12 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "792d32de-a63c-441f-b8fc-81d16c97d47c")
+		(property "Reference" "D128" (at 345.44 69.85 90) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Value" "LED yellow" (at 345.44 72.39 90) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric" (at 342.9 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 342.9 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "NCD0805Y1 (LCSC C84261)" (at 342.9 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Note" "bridge A disabled / TOP, hand-solder" (at 342.9 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "98b6e2ac-d3f2-4c7a-8223-d3453c4f6a9e"))
+		(pin "2" (uuid "2ef75426-ecad-4ebf-b639-8959003165ba"))
+		(instances (project "RotorStator_V3.5" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "D128") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 342.9 77.47 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "203e8dba-d999-4463-b54e-7b5959fa4a44")
+		(property "Reference" "#PWR1330" (at 342.9 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 342.9 81.28 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 342.9 77.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 342.9 77.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "6340968c-03ca-4a1b-8713-97063b538186"))
+		(instances (project "RotorStator_V3.5" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR1330") (unit 1))))
+	)
+	(symbol (lib_id "Transistor_FET:Q_PMOS_GSD") (at 375.92 50.8 0) (mirror x) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4b42bc23-d3e7-4a45-95e3-1cba11e4cbaf")
+		(property "Reference" "Q114" (at 381 49.53 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "BSS84" (at 381 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 375.92 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 375.92 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "Diodes BSS84-7-F" (at 375.92 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Note" "LED driver: nEN_B low -> LED on" (at 375.92 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "922b0792-8e3c-4784-9f84-d06d47c9aa17"))
+		(pin "2" (uuid "4fb92495-9b2e-49cc-8431-de6d53cd0762"))
+		(pin "3" (uuid "8aecfb35-8b64-44c3-9e25-44e56bf45adc"))
+		(instances (project "RotorStator_V3.5" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "Q114") (unit 1))))
+	)
+	(symbol (lib_id "power:+3V3") (at 378.46 43.18 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "dc37e933-7f31-4a4a-b302-45f46ba66665")
+		(property "Reference" "#PWR1331" (at 378.46 36.83 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 378.46 39.37 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 378.46 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 378.46 43.18 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e72e8ba6-cb22-4d22-81e2-43882ac1cb70"))
+		(instances (project "RotorStator_V3.5" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR1331") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 378.46 60.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7d7b1cd8-000f-4e36-bca7-e95c6ae8d2f6")
+		(property "Reference" "R156" (at 381 59.69 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "1K" (at 381 62.23 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 378.46 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 378.46 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "Yageo RC0603FR-071KL" (at 378.46 60.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "a59eeae5-8063-4871-abed-3a4179d96e38"))
+		(pin "2" (uuid "32008faf-57ae-47a6-ad9a-cba6c0f681b0"))
+		(instances (project "RotorStator_V3.5" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "R156") (unit 1))))
+	)
+	(symbol (lib_id "Device:LED") (at 378.46 71.12 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "96d4abc4-8463-4d75-8a55-d6a6880a6c31")
+		(property "Reference" "D129" (at 381 69.85 90) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Value" "LED yellow" (at 381 72.39 90) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric" (at 378.46 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 378.46 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "NCD0805Y1 (LCSC C84261)" (at 378.46 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Note" "bridge B disabled / TOP, hand-solder" (at 378.46 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "ad6ef822-9c3f-48ef-af6e-4122e611d004"))
+		(pin "2" (uuid "fac4ff89-303a-4079-8e04-59c9314a829d"))
+		(instances (project "RotorStator_V3.5" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "D129") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 378.46 77.47 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "85655cdf-ac4d-43d2-aa8a-ebab4ed29575")
+		(property "Reference" "#PWR1332" (at 378.46 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 378.46 81.28 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 378.46 77.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 378.46 77.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9ad6e62a-a456-4754-af68-832ee7edeb13"))
+		(instances (project "RotorStator_V3.5" (path "/12413c7c-d9fa-475e-9711-195a9ebc4dcd/2c6e390f-dd07-4888-8b40-197d42ea9a25" (reference "#PWR1332") (unit 1))))
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
 	(embedded_fonts no)
 )

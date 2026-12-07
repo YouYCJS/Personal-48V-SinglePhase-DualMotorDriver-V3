@@ -50,7 +50,23 @@
         "silk_text_thickness": 0.1,
         "silk_text_upright": false,
         "zones": {
-          "min_clearance": 0.5
+          "border_display_style": 2,
+          "border_hatch_pitch": 0.5,
+          "corner_radius": 0.0,
+          "corner_smoothing": 0,
+          "fill_mode": 0,
+          "hatch_gap": 1.5,
+          "hatch_orientation": 0.0,
+          "hatch_smoothing_level": 0,
+          "hatch_smoothing_value": 0.1,
+          "hatch_thickness": 1.0,
+          "min_clearance": 0.5,
+          "min_island_area": 10.0,
+          "min_thickness": 0.25,
+          "pad_connection": 1,
+          "remove_islands": 0,
+          "thermal_relief_gap": 0.5,
+          "thermal_relief_spoke_width": 0.5
         }
       },
       "diff_pair_dimensions": [],
@@ -137,7 +153,7 @@
         "min_text_height": 0.8,
         "min_text_thickness": 0.08,
         "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.12,
+        "min_track_width": 0.2,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
         "solder_mask_to_copper_clearance": 0.0,
@@ -156,6 +172,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -167,6 +184,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -178,6 +196,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -224,7 +243,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "V3.3"
+      "sch_revision": "V3.5"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -453,6 +472,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -472,7 +492,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "RotorStator_V3.4.kicad_pro",
+    "filename": "RotorStator_V3.5.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -595,8 +615,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": [
       {
         "netclass": "Power",
@@ -714,6 +734,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
+      "step": "",
       "vrml": ""
     },
     "page_layout_descr_file": ""
@@ -831,7 +852,7 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "RotorStator_V3.4.kicad_sch",
+        "filename": "RotorStator_V3.5.kicad_sch",
         "name": "Root",
         "uuid": "12413c7c-d9fa-475e-9711-195a9ebc4dcd"
       }
@@ -843,6 +864,30 @@
     [
       "12413c7c-d9fa-475e-9711-195a9ebc4dcd",
       "Root"
+    ],
+    [
+      "06d32d11-1bf0-4adf-9177-6106e5a1ce6b",
+      "Stator"
+    ],
+    [
+      "eb41d084-316d-4a71-86cd-a8b984b2b829",
+      "Stator_Phase_A"
+    ],
+    [
+      "0806c3eb-2c8e-4fda-8b8f-ad2e69ea56bd",
+      "Stator_Phase_B"
+    ],
+    [
+      "2c6e390f-dd07-4888-8b40-197d42ea9a25",
+      "Rotor"
+    ],
+    [
+      "4dda389c-e094-4eea-a1c7-f9d34aa9edac",
+      "Rotor_Phase_A"
+    ],
+    [
+      "4efc0c88-7e68-459f-9b52-aa0bb1ca4e5b",
+      "Rotor_Phase_B"
     ]
   ],
   "text_variables": {

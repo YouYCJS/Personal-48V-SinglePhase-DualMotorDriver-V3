@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>V3.5_보호_설계안_20261202</title><style>body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;max-width:1000px;margin:24px auto;padding:0 20px;line-height:1.65;color:#1d2420}
+h1{border-bottom:2px solid #11713c;padding-bottom:6px}h2{border-bottom:1px solid #ccd;padding-bottom:4px;margin-top:32px}
+table{border-collapse:collapse;margin:10px 0;font-size:14px}th,td{border:1px solid #bbb;padding:5px 9px;vertical-align:top}th{background:#eef3ef}
+code{background:#f1f1f1;padding:1px 4px;border-radius:3px;font-size:90%}pre{background:#f5f5f5;padding:10px;overflow:auto;border-radius:4px}pre code{background:none;padding:0}
+blockquote{border-left:4px solid #11713c;margin:8px 0;padding:2px 12px;color:#444;background:#f6faf7}img{max-width:100%}
+.top{font-size:13px;color:#666}</style></head><body><div class="top"><a href="../_보고서_목차.html">← 보고서 목차</a> · 원본: V3.5_보호_설계안_20261202.md</div>
+<h1>RotorStator V3.5 — 1순위 보호 설계안 (2026-12-02)</h1>
+<p>목표: ESP가 실수해도 보드가 스스로 안 죽게 한다. V3.4 구조(TO-220, A89500, ESP 따로, 200×135)는 그대로 둔다.<br>순서: 이 설계안 확인 → 회로도 → PCB (V3.4와 같은 방식)</p>
+<h2>한눈에</h2>
+<table><tr><th>#</th><th>보호</th><th>지금(V3.4)</th><th>V3.5 안</th><th>늘어나는 부품</th></tr>
+<tr><td>1</td><td>같은 다리 관통(데드타임)</td><td>ESP가 데드타임을 줘야 함</td><td>게이트 입력마다 <strong>켜짐만 늦추는 RC</strong>(저항 1kΩ ∥ 쇼트키) → 보드가 0.66~1.0µs 데드타임을 만듦</td><td>쇼트키 <strong>+16</strong>, 저항 16개 값 변경</td></tr>
+<tr><td>2</td><td>과전류</td><td>ACS-150, 문턱 약 100A. 동시 구속 때 83A에서 멈춰 <strong>안 걸림</strong></td><td><strong>ACS37220LEZATR-100B3</strong>(같은 패키지)로 바꾸고 문턱 <strong>60A</strong></td><td>0 (품번·저항값 변경)</td></tr>
+<tr><td>4</td><td>48V 과전압</td><td>TVS SMCJ64A(1.5kW, 클램프 103V)</td><td>비교기로 <strong>62V 넘으면 4브리지 모두 끔</strong> + TVS <strong>SMDJ60A</strong>(3kW, 클램프 96.8V, 같은 SMC 자리)</td><td><strong>+6</strong></td></tr>
+<tr><td>5</td><td>온도</td><td>없음</td><td>위·아래 FET 줄에 <strong>NTC</strong> + 비교기 → <strong>85°C면 4브리지 모두 끔</strong></td><td><strong>+10</strong></td></tr>
+<tr><td>6</td><td>470µF 리플</td><td>1.45A 정격인데 바이폴라 1kHz에서 4~8A rms(추정)</td><td>아래 "결정할 것" 참고</td><td>안에 따라</td></tr>
+</table>
+<p>과전압·온도 신호는 이미 있는 지연 IC <strong>U9·U109(TPS3808)의 MR 핀</strong>(지금 비어 있음)에 묶는다. MR이 Low면 RESET → nEN이 Low가 되어 드라이버가 꺼지고, 풀린 뒤에도 0.57초 동안 꺼진 채로 있다(재시동 지연이 저절로 생김). 새 차단 경로를 따로 만들 필요가 없다.</p>
+<hr>
+<h2>1. 하드웨어 데드타임 (게이트 입력 16개)</h2>
+<p>지금 입력 필터: ESP → 직렬 100Ω → (1nF to GND, 10k 풀다운) → A89500 HS/LS</p>
+<p>바꾸는 것: 직렬 100Ω → <strong>1.0kΩ</strong>, 그 저항에 <strong>쇼트키를 병렬</strong>(애노드 = A89500 쪽, 캐소드 = ESP 쪽)</p>
+<ul><li>
+켜질 때(ESP High): 1k로 1nF를 천천히 충전 → 늦게 켜짐
+<ul><li>
+테브난: 1k ∥ 10k = 0.91kΩ, 끝 전압 3.0V
+</li><li>
+문턱 1.6V(전형 추정) → <strong>0.66µs</strong>, 문턱 2.0V(VIH 최대) → <strong>1.0µs</strong>
+</li></ul>
+</li><li>
+꺼질 때(ESP Low): 쇼트키로 바로 방전 → 수 ns 안에 꺼짐
+</li><li>
+결과: ESP가 1→3을 데드타임 없이 바꿔도, 새로 켜지는 쪽이 0.66~1.0µs 늦게 켜짐
+</li><li>
+덮어야 할 것: A89500 전달 지연 17~32ns(짝 차이 ≤15ns), FET 꺼짐 수백 ns(10Ω 게이트, 추정) → 여유 있음
+</li><li>
+A89500 자체 잠금(같은 다리 HS·LS 둘 다 High면 둘 다 끔)은 그대로 살아 있음
+</li><li>
+부작용: 1µs보다 짧은 켜짐 펄스는 사라짐(1~20kHz PWM에선 문제없음). 듀티가 약 1µs씩 줄어듦
+</li><li>
+부품: 쇼트키 BAT54WS(SOD-323, 30V) ×16 (품번 재고는 회로도 단계에서 확인)
+</li></ul>
+<h2>2. 과전류 문턱 60A</h2>
+<ul><li>
+ACS37220LEZATR-150B3 → <strong>ACS37220LEZATR-100B3</strong>(±100A, 13.2mV/A, 3.3V, 같은 QFN 패키지·핀)
+<ul><li>
+150A형은 문턱을 정격의 50~200%로만 정할 수 있어 최저 75A(오차 ±18A)라 83A 구속을 확실히 못 잡음
+</li></ul>
+</li><li>
+문턱: VOC 핀 내부 10µA 전류원 × RVOC. 60A = 100A의 60% → VVOC = 0.661 × 0.6 = 0.397V → <strong>RVOC 39.2kΩ</strong>(0.392V, 59.3A)
+<ul><li>
+오차 ±12%IPR = <strong>±12A → 47~71A</strong>: 동시 구속 83A보다 낮아서 걸림. 정상 20A + 맥동보다는 높음
+</li><li>
+응답 3µs, 자동 해제(히스테리시스 3.5%) → 사이클마다 끊는 전류 제한처럼 동작
+</li></ul>
+</li><li>
+<strong>펌웨어 영향</strong>: ACS 출력이 8.8 → 13.2mV/A로 바뀌고 범위가 ±100A가 됨 → ESP 전류 환산값 변경 필요
+</li><li>
+한계(이번엔 안 함, 3번 항목): ACS는 L 다리 모터선에만 있어서 R 다리 출력 단락은 못 잡음
+</li></ul>
+<h2>4. 48V 과전압 62V</h2>
+<ul><li>
+비교기 <strong>TLV3011</strong>(SOT-23-6, 기준 1.242V 내장, 오픈드레인, 3V3 전원) ×1
+<ul><li>
+IN− = 48V 분압, IN+ = REF → 48V &gt; 문턱이면 출력 Low → MR Low
+</li><li>
+분압: 1MΩ(499k ×2 직렬, 0805 전압 여유) / 20.5kΩ → <strong>61.8V</strong>. IN−에 10nF(약 0.2ms 잡음 무시)
+</li><li>
+배터리 만충 58.8V보다 높고, 드라이버 브리지 한계 100V보다 한참 낮음
+</li></ul>
+</li><li>
+TVS: D2·D102 <strong>SMCJ64A → SMDJ60A</strong>(같은 SMC 자리)
+<ul><li>
+VWM 60V(만충 58.8V 위), VBR 66.7~73.7V, 최대 클램프 96.8V @31A(지금 SMCJ64A는 약 103V로 A89500 100V를 넘을 수 있었음)
+</li><li>
+3kW(지금 1.5kW)
+</li></ul>
+</li><li>
+한계: 회생으로 버스가 오를 때 드라이버를 끄면 더 이상 제동은 안 하지만, 모터가 빠르게 돌면 바디 다이오드로 계속 충전될 수 있음 → 그 에너지는 TVS와 배터리가 받음. 큰 회생은 제동 저항(이번 범위 밖)
+</li></ul>
+<h2>5. 온도 85°C</h2>
+<ul><li>
+NTC 10kΩ B3435(0603) ×2: 위 FET 줄, 아래 FET 줄 가운데(뒷면, FET 핀 옆)
+</li><li>
+비교기 TLV3011 ×2(줄마다): IN+ = NTC 분압, IN− = REF → 뜨거우면(전압 낮아지면) 출력 Low → MR Low
+<ul><li>
+분압: 3V3 – 2.4kΩ – NTC – GND. 25°C 2.66V, <strong>85°C에서 1.242V</strong>(NTC 약 1.45kΩ)
+</li><li>
+히스테리시스: 출력 → IN+ 22kΩ(약 4°C)
+</li></ul>
+</li><li>
+한계: 판(핀 옆) 온도를 재는 것. FET 내부는 이보다 뜨거움. 방열판에 NTC를 따로 붙이려면 2핀 자리를 병렬로 둘 수 있음(원하면)
+</li><li>
+펌웨어는 끈 이유를 모름(J3 핀이 꽉 참) — ESP는 "모든 ACS 출력이 0 근처 + 명령은 냄"으로만 추정 가능
+</li></ul>
+<h2>6. 470µF 리플 — 결정할 것</h2>
+<ul><li>
+지금 캡: Vishay 150 CRZ, 470µF 100V, <strong>리플 정격 1.45A</strong>, 105°C, 18×22
+</li><li>
+시뮬(바이폴라 1kHz, 4브리지 각 약 20A): 캡 1개 <strong>8.1A rms(동기) / 4.1A rms(90° 엇갈림)</strong> → 정격의 3~5배
+</li><li>
+네 브리지 전체 버스 리플은 약 16~32A rms라, 캡 하나만 바꿔서는 안 됨. 안:
+<ul><li>
+(가) 펌웨어에서 네 브리지 PWM을 90° 엇갈림 + 캡을 리플 큰 품번으로(같은 자리 18×22 중 2.5~3A급, 찾아봐야 함) — 부품 수 그대로
+</li><li>
+(나) 가운데 띠에 같은 캡 4개 추가(8개) + 엇갈림 — 자리 확인 필요
+</li><li>
+(다) 하이브리드 폴리머·필름 캡으로 교체 — 리플이 크고 수명이 길지만 비싸고 자리 다시 잡아야 함
+</li></ul>
+</li><li>
+내 권장: (가)를 기본으로 하고 (나)의 자리를 남겨 둠. 품번은 회로도 단계에서 고름
+</li></ul>
+<h2>이번에 안 하는 것</h2>
+<ul><li>
+3번 R 다리 출력 단락 감지(션트 + 비교기): 배치를 크게 손봐야 해서 따로
+</li><li>
+2·3·4순위(세라믹 보강, 스너버 자리, 켈빈 선, via-in-pad, 테스트 포인트 등)
+</li></ul>
+<h2>부품 합계</h2>
+<table><tr><th></th><th>개수</th></tr>
+<tr><td>늘어나는 것</td><td>쇼트키 16 + 과전압 6(TLV3011, 499k×2, 20.5k, 10nF, 전원 0.1µF) + 온도 10(TLV3011×2, NTC×2, 2.4k×2, 22k×2, 전원 0.1µF×2. 풀업은 MR 내부 것을 씀) = <strong>32</strong></td></tr>
+<tr><td>바뀌는 것</td><td>게이트 입력 저항 16(100Ω→1k), ACS 4(-150→-100), RVOC 4(44.2k→39.2k), TVS 2(SMCJ64A→SMDJ60A), 470µF 4(품번, 결정 후)</td></tr>
+</table>
+<h2>확인 필요 (연철님)</h2>
+<ol><li>
+과전류 문턱 60A 괜찮은지 (ESP 전류 환산값이 바뀜)
+</li><li>
+과전압 62V, 온도 85°C 괜찮은지
+</li><li>
+470µF 안 (가)/(나)/(다)
+</li><li>
+3번(R 다리 단락)은 이번에 빼는 것 맞는지
+</li></ol>
+<p>출처: A89500·ACS37220·IRFB4115 데이터시트(MotorDriver 폴더), 470µF 리플 1.45A는 유통사 표기(RS·Element14·Digi-Key), SMDJ60A 값은 유통사 표기(공식 PDF 재확인 필요), TLV3011은 TI 데이터시트</p>
+</body></html>

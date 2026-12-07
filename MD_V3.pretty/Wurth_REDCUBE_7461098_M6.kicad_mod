@@ -40,4 +40,15 @@
 	(fp_text user "press-fit: finished hole 1.475+/-0.05 (chem) / 1.45+/-0.05 (HAL), drill 1.60" (at 0 9.5 0) (layer "Cmts.User") (uuid "42c0b3e5-2602-4a03-8aa7-dca7ca6d382a") (effects (font (size 0.6 0.6) (thickness 0.09))))
 	(fp_rect (start -7.1 -7.1) (end 7.1 7.1) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "1d43ee78-73d7-45eb-bd88-1be3337329c8"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dmodels/Wurth_REDCUBE_7461098_M6_KiCad.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
